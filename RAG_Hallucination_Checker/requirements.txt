@@ -1,0 +1,8 @@
+google-genai
+groq
+python-dotenv
+sentence-transformers
+faiss-cpu
+transformers
+torch
+streamlit

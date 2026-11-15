@@ -1,0 +1,617 @@
+{
+  "_note": "Labels are judged ONLY against the source text. Unsupported = not stated in the source, even if true in the real world. If any part of a claim conflicts with the source it is Contradicted; if part of it is simply not in the source and nothing conflicts it is Unsupported. batch 1 = starter set, batch 2 = extension. Both batches were drafted with AI assistance: review every label yourself and replace some entries with claims from your own documents.",
+  "sources": {
+    "photosynthesis": "Photosynthesis is the process by which plants, algae and some bacteria convert light energy into chemical energy. In plants it takes place mainly in the chloroplasts, which contain the green pigment chlorophyll. The process uses carbon dioxide and water and releases oxygen as a by-product. The glucose produced is used by the plant for energy and growth. Photosynthesis in plants occurs mostly in the leaves. The light-dependent reactions take place in the thylakoid membranes, while the Calvin cycle takes place in the stroma.",
+    "chandrayaan3": "Chandrayaan-3 was launched by ISRO on 14 July 2023 from the Satish Dhawan Space Centre in Sriharikota. The lander, named Vikram, touched down near the lunar south pole on 23 August 2023. India became the fourth country to achieve a soft landing on the Moon. The rover, named Pragyan, was carried inside the lander. The mission was launched aboard the LVM3 rocket. The mission life of the lander and rover was planned for one lunar day, equal to about 14 Earth days.",
+    "sleep": "Adults generally need between seven and nine hours of sleep per night, according to major health guidelines. Chronic sleep deprivation is linked to higher risks of heart disease, diabetes and obesity. Sleep occurs in cycles of about 90 minutes, each containing light sleep, deep sleep and REM sleep. Most dreaming takes place during REM sleep. Caffeine can stay in the body for several hours and may disrupt sleep if consumed late in the day. Teenagers typically need more sleep than adults, around eight to ten hours.",
+    "python": "Python is a high-level, general-purpose programming language created by Guido van Rossum. It was first released in 1991. Python uses indentation to define code blocks. The language supports multiple programming paradigms, including procedural, object-oriented and functional programming. Python is dynamically typed and uses automatic memory management through garbage collection. The Python Package Index (PyPI) is the main repository of third-party Python packages.",
+    "chennai": "Chennai is the capital of the Indian state of Tamil Nadu and is located on the Coromandel Coast of the Bay of Bengal. The city was formerly known as Madras. Marina Beach, running along the city's eastern shore, is one of the longest urban beaches in the world. Chennai is a major hub for automobile manufacturing and is often called the Detroit of India. The city experiences a tropical wet and dry climate with high humidity. Most of its rainfall arrives during the northeast monsoon between October and December.",
+    "library_policy": "The Greenfield College Library is open from 8:30 AM to 8:00 PM on weekdays and from 9:00 AM to 4:00 PM on Saturdays. It is closed on Sundays and public holidays. Students may borrow up to four books at a time for a period of 14 days. Faculty members may borrow up to ten books for a period of 30 days. A fine of 5 rupees per day is charged for each overdue book. Reference books and journals cannot be taken out of the library. Lost books must be replaced or paid for at the current market price.",
+    "refund_policy": "Zentra Electronics offers a 10-day return window for unopened products and a 7-day replacement window for products that are defective on arrival. Returns require the original invoice. Refunds are issued to the original payment method within 5 to 7 business days after the returned product passes inspection. Opened products, except defective ones, cannot be returned. Gift cards are non-refundable. Customers must pay return shipping charges unless the product was defective or the wrong item was delivered.",
+    "solar_system": "The Sun contains about 99.86 percent of the total mass of the Solar System. Jupiter is the largest planet and has more than twice the mass of all the other planets combined. Mercury is the closest planet to the Sun, while Neptune is the farthest of the eight planets. Venus is the hottest planet because of its thick atmosphere of carbon dioxide. Mars has two small moons, Phobos and Deimos. Saturn is best known for its prominent ring system. A day on Venus is longer than its year.",
+    "upi": "The Unified Payments Interface (UPI) is an instant payment system developed by the National Payments Corporation of India (NPCI). It was launched in 2016. UPI allows users to link multiple bank accounts into a single mobile application and transfer money using a virtual payment address. Transactions are processed in real time and are available around the clock, every day of the year. UPI is regulated by the Reserve Bank of India. Merchants can accept payments by displaying a QR code.",
+    "ml_basics": "Supervised learning trains a model on labeled examples, where each input is paired with the correct output. Unsupervised learning finds patterns in data without labels, for example by clustering similar items together. Overfitting happens when a model learns the training data too closely and performs poorly on new data. A common way to reduce overfitting is to use a separate validation set to monitor performance during training. Reinforcement learning trains an agent to take actions in an environment in order to maximize a cumulative reward. Precision measures the share of predicted positives that are actually positive, while recall measures the share of actual positives that are found."
+  },
+  "claims": [
+    {
+      "source": "photosynthesis",
+      "claim": "Photosynthesis converts light energy into chemical energy.",
+      "label": "Supported",
+      "batch": 1
+    },
+    {
+      "source": "photosynthesis",
+      "claim": "Chlorophyll is a green pigment found in chloroplasts.",
+      "label": "Supported",
+      "batch": 1
+    },
+    {
+      "source": "photosynthesis",
+      "claim": "Oxygen is released as a by-product of photosynthesis.",
+      "label": "Supported",
+      "batch": 1
+    },
+    {
+      "source": "photosynthesis",
+      "claim": "Photosynthesis releases carbon dioxide as a by-product.",
+      "label": "Contradicted",
+      "batch": 1
+    },
+    {
+      "source": "photosynthesis",
+      "claim": "The Calvin cycle takes place in the thylakoid membranes.",
+      "label": "Contradicted",
+      "batch": 1
+    },
+    {
+      "source": "photosynthesis",
+      "claim": "In plants, photosynthesis occurs mostly in the roots.",
+      "label": "Contradicted",
+      "batch": 1
+    },
+    {
+      "source": "photosynthesis",
+      "claim": "Photosynthesis was first described by Jan Ingenhousz in 1779.",
+      "label": "Unsupported",
+      "batch": 1
+    },
+    {
+      "source": "photosynthesis",
+      "claim": "C4 plants are more efficient than other plants in hot climates.",
+      "label": "Unsupported",
+      "batch": 1
+    },
+    {
+      "source": "photosynthesis",
+      "claim": "Chlorophyll absorbs mostly green light.",
+      "label": "Unsupported",
+      "batch": 1
+    },
+    {
+      "source": "chandrayaan3",
+      "claim": "Chandrayaan-3 was launched on 14 July 2023.",
+      "label": "Supported",
+      "batch": 1
+    },
+    {
+      "source": "chandrayaan3",
+      "claim": "The lander of Chandrayaan-3 was named Vikram.",
+      "label": "Supported",
+      "batch": 1
+    },
+    {
+      "source": "chandrayaan3",
+      "claim": "India became the fourth country to soft-land on the Moon.",
+      "label": "Supported",
+      "batch": 1
+    },
+    {
+      "source": "chandrayaan3",
+      "claim": "Chandrayaan-3 landed on the Moon on 23 July 2023.",
+      "label": "Contradicted",
+      "batch": 1
+    },
+    {
+      "source": "chandrayaan3",
+      "claim": "The rover of Chandrayaan-3 was named Vikram.",
+      "label": "Contradicted",
+      "batch": 1
+    },
+    {
+      "source": "chandrayaan3",
+      "claim": "The Chandrayaan-3 mission was planned to last for one year.",
+      "label": "Contradicted",
+      "batch": 1
+    },
+    {
+      "source": "chandrayaan3",
+      "claim": "The Chandrayaan-3 mission cost about 615 crore rupees.",
+      "label": "Unsupported",
+      "batch": 1
+    },
+    {
+      "source": "chandrayaan3",
+      "claim": "The Chandrayaan-3 landing was broadcast live on national television.",
+      "label": "Unsupported",
+      "batch": 1
+    },
+    {
+      "source": "chandrayaan3",
+      "claim": "The Pragyan rover travelled more than 100 metres on the lunar surface.",
+      "label": "Unsupported",
+      "batch": 1
+    },
+    {
+      "source": "sleep",
+      "claim": "Adults generally need seven to nine hours of sleep per night.",
+      "label": "Supported",
+      "batch": 1
+    },
+    {
+      "source": "sleep",
+      "claim": "Most dreaming happens during REM sleep.",
+      "label": "Supported",
+      "batch": 1
+    },
+    {
+      "source": "sleep",
+      "claim": "Caffeine consumed late in the day can disrupt sleep.",
+      "label": "Supported",
+      "batch": 1
+    },
+    {
+      "source": "sleep",
+      "claim": "Sleep cycles last about 30 minutes.",
+      "label": "Contradicted",
+      "batch": 1
+    },
+    {
+      "source": "sleep",
+      "claim": "Teenagers need less sleep than adults.",
+      "label": "Contradicted",
+      "batch": 1
+    },
+    {
+      "source": "sleep",
+      "claim": "Chronic sleep deprivation has no link to heart disease.",
+      "label": "Contradicted",
+      "batch": 1
+    },
+    {
+      "source": "sleep",
+      "claim": "A 20-minute nap improves alertness.",
+      "label": "Unsupported",
+      "batch": 1
+    },
+    {
+      "source": "sleep",
+      "claim": "Melatonin supplements are safe for children.",
+      "label": "Unsupported",
+      "batch": 1
+    },
+    {
+      "source": "sleep",
+      "claim": "Blue light from phones delays sleep onset.",
+      "label": "Unsupported",
+      "batch": 1
+    },
+    {
+      "source": "python",
+      "claim": "Python was created by Guido van Rossum.",
+      "label": "Supported",
+      "batch": 1
+    },
+    {
+      "source": "python",
+      "claim": "Python uses indentation to define blocks of code.",
+      "label": "Supported",
+      "batch": 1
+    },
+    {
+      "source": "python",
+      "claim": "PyPI is a repository of third-party Python packages.",
+      "label": "Supported",
+      "batch": 1
+    },
+    {
+      "source": "python",
+      "claim": "Python was first released in 2005.",
+      "label": "Contradicted",
+      "batch": 1
+    },
+    {
+      "source": "python",
+      "claim": "Python is a statically typed language.",
+      "label": "Contradicted",
+      "batch": 1
+    },
+    {
+      "source": "python",
+      "claim": "Python supports only object-oriented programming.",
+      "label": "Contradicted",
+      "batch": 1
+    },
+    {
+      "source": "python",
+      "claim": "Python is the most popular programming language in the world.",
+      "label": "Unsupported",
+      "batch": 1
+    },
+    {
+      "source": "python",
+      "claim": "Python 3 was released in 2008.",
+      "label": "Unsupported",
+      "batch": 1
+    },
+    {
+      "source": "python",
+      "claim": "Python is slower than C++ in most benchmarks.",
+      "label": "Unsupported",
+      "batch": 1
+    },
+    {
+      "source": "chennai",
+      "claim": "Chennai is the capital of Tamil Nadu.",
+      "label": "Supported",
+      "batch": 1
+    },
+    {
+      "source": "chennai",
+      "claim": "Chennai was formerly called Madras.",
+      "label": "Supported",
+      "batch": 1
+    },
+    {
+      "source": "chennai",
+      "claim": "Most of Chennai's rainfall comes from the northeast monsoon.",
+      "label": "Supported",
+      "batch": 1
+    },
+    {
+      "source": "chennai",
+      "claim": "Chennai is located on the Arabian Sea.",
+      "label": "Contradicted",
+      "batch": 1
+    },
+    {
+      "source": "chennai",
+      "claim": "Chennai is the capital of Karnataka.",
+      "label": "Contradicted",
+      "batch": 1
+    },
+    {
+      "source": "chennai",
+      "claim": "Chennai receives most of its rainfall during the southwest monsoon.",
+      "label": "Contradicted",
+      "batch": 1
+    },
+    {
+      "source": "chennai",
+      "claim": "Chennai has a population of over 10 million people.",
+      "label": "Unsupported",
+      "batch": 1
+    },
+    {
+      "source": "chennai",
+      "claim": "Chennai Central railway station opened in 1873.",
+      "label": "Unsupported",
+      "batch": 1
+    },
+    {
+      "source": "chennai",
+      "claim": "The Madras High Court is located in Chennai.",
+      "label": "Unsupported",
+      "batch": 1
+    },
+    {
+      "source": "library_policy",
+      "claim": "The library is open until 8:00 PM on weekdays.",
+      "label": "Supported",
+      "batch": 2
+    },
+    {
+      "source": "library_policy",
+      "claim": "Students can borrow four books for 14 days at a time.",
+      "label": "Supported",
+      "batch": 2
+    },
+    {
+      "source": "library_policy",
+      "claim": "Faculty members can keep borrowed books for 30 days.",
+      "label": "Supported",
+      "batch": 2
+    },
+    {
+      "source": "library_policy",
+      "claim": "Journals may not be taken out of the library.",
+      "label": "Supported",
+      "batch": 2
+    },
+    {
+      "source": "library_policy",
+      "claim": "The library is open on Saturdays until 4:00 PM and also on Sundays.",
+      "label": "Contradicted",
+      "batch": 2
+    },
+    {
+      "source": "library_policy",
+      "claim": "Students may keep borrowed books for 30 days.",
+      "label": "Contradicted",
+      "batch": 2
+    },
+    {
+      "source": "library_policy",
+      "claim": "Faculty members can borrow four books at a time.",
+      "label": "Contradicted",
+      "batch": 2
+    },
+    {
+      "source": "library_policy",
+      "claim": "The fine for an overdue book is 50 rupees per day.",
+      "label": "Contradicted",
+      "batch": 2
+    },
+    {
+      "source": "library_policy",
+      "claim": "The library offers free Wi-Fi to students.",
+      "label": "Unsupported",
+      "batch": 2
+    },
+    {
+      "source": "library_policy",
+      "claim": "Students can renew a borrowed book twice online.",
+      "label": "Unsupported",
+      "batch": 2
+    },
+    {
+      "source": "library_policy",
+      "claim": "Lost books must be reported within 7 days.",
+      "label": "Unsupported",
+      "batch": 2
+    },
+    {
+      "source": "refund_policy",
+      "claim": "Unopened products can be returned within 10 days.",
+      "label": "Supported",
+      "batch": 2
+    },
+    {
+      "source": "refund_policy",
+      "claim": "Gift cards cannot be refunded.",
+      "label": "Supported",
+      "batch": 2
+    },
+    {
+      "source": "refund_policy",
+      "claim": "Refunds are issued only after the returned product passes inspection.",
+      "label": "Supported",
+      "batch": 2
+    },
+    {
+      "source": "refund_policy",
+      "claim": "A return requires the original invoice.",
+      "label": "Supported",
+      "batch": 2
+    },
+    {
+      "source": "refund_policy",
+      "claim": "Defective products have a 10-day replacement window.",
+      "label": "Contradicted",
+      "batch": 2
+    },
+    {
+      "source": "refund_policy",
+      "claim": "Opened products can always be returned.",
+      "label": "Contradicted",
+      "batch": 2
+    },
+    {
+      "source": "refund_policy",
+      "claim": "Customers never have to pay return shipping charges.",
+      "label": "Contradicted",
+      "batch": 2
+    },
+    {
+      "source": "refund_policy",
+      "claim": "Refunds are issued within 2 business days.",
+      "label": "Contradicted",
+      "batch": 2
+    },
+    {
+      "source": "refund_policy",
+      "claim": "Zentra Electronics offers free installation for large appliances.",
+      "label": "Unsupported",
+      "batch": 2
+    },
+    {
+      "source": "refund_policy",
+      "claim": "Refunds above 10,000 rupees need manager approval.",
+      "label": "Unsupported",
+      "batch": 2
+    },
+    {
+      "source": "refund_policy",
+      "claim": "Customers can track the status of a return through the Zentra app.",
+      "label": "Unsupported",
+      "batch": 2
+    },
+    {
+      "source": "solar_system",
+      "claim": "Jupiter is the largest planet in the Solar System.",
+      "label": "Supported",
+      "batch": 2
+    },
+    {
+      "source": "solar_system",
+      "claim": "Mars has two moons.",
+      "label": "Supported",
+      "batch": 2
+    },
+    {
+      "source": "solar_system",
+      "claim": "Venus is the hottest planet because of its dense carbon dioxide atmosphere.",
+      "label": "Supported",
+      "batch": 2
+    },
+    {
+      "source": "solar_system",
+      "claim": "Neptune is the farthest of the eight planets from the Sun.",
+      "label": "Supported",
+      "batch": 2
+    },
+    {
+      "source": "solar_system",
+      "claim": "Mercury is the farthest planet from the Sun.",
+      "label": "Contradicted",
+      "batch": 2
+    },
+    {
+      "source": "solar_system",
+      "claim": "Mars has three moons.",
+      "label": "Contradicted",
+      "batch": 2
+    },
+    {
+      "source": "solar_system",
+      "claim": "Saturn has no rings.",
+      "label": "Contradicted",
+      "batch": 2
+    },
+    {
+      "source": "solar_system",
+      "claim": "A day on Venus is shorter than its year.",
+      "label": "Contradicted",
+      "batch": 2
+    },
+    {
+      "source": "solar_system",
+      "claim": "Jupiter has at least 90 known moons.",
+      "label": "Unsupported",
+      "batch": 2
+    },
+    {
+      "source": "solar_system",
+      "claim": "Pluto was reclassified as a dwarf planet in 2006.",
+      "label": "Unsupported",
+      "batch": 2
+    },
+    {
+      "source": "solar_system",
+      "claim": "Mercury has no atmosphere.",
+      "label": "Unsupported",
+      "batch": 2
+    },
+    {
+      "source": "upi",
+      "claim": "UPI was developed by NPCI and launched in 2016.",
+      "label": "Supported",
+      "batch": 2
+    },
+    {
+      "source": "upi",
+      "claim": "UPI transactions are available 24 hours a day, every day of the year.",
+      "label": "Supported",
+      "batch": 2
+    },
+    {
+      "source": "upi",
+      "claim": "Users can link several bank accounts in one UPI app.",
+      "label": "Supported",
+      "batch": 2
+    },
+    {
+      "source": "upi",
+      "claim": "Merchants can accept UPI payments by displaying a QR code.",
+      "label": "Supported",
+      "batch": 2
+    },
+    {
+      "source": "upi",
+      "claim": "UPI was launched in 2012.",
+      "label": "Contradicted",
+      "batch": 2
+    },
+    {
+      "source": "upi",
+      "claim": "UPI is regulated by the Securities and Exchange Board of India.",
+      "label": "Contradicted",
+      "batch": 2
+    },
+    {
+      "source": "upi",
+      "claim": "UPI transfers are processed only in batches at the end of the day.",
+      "label": "Contradicted",
+      "batch": 2
+    },
+    {
+      "source": "upi",
+      "claim": "UPI was developed by the Reserve Bank of India.",
+      "label": "Contradicted",
+      "batch": 2
+    },
+    {
+      "source": "upi",
+      "claim": "UPI transactions are free of charge for all users.",
+      "label": "Unsupported",
+      "batch": 2
+    },
+    {
+      "source": "upi",
+      "claim": "UPI processed over 10 billion transactions in a single month.",
+      "label": "Unsupported",
+      "batch": 2
+    },
+    {
+      "source": "upi",
+      "claim": "UPI is available for payments in Singapore.",
+      "label": "Unsupported",
+      "batch": 2
+    },
+    {
+      "source": "ml_basics",
+      "claim": "Supervised learning uses labeled examples.",
+      "label": "Supported",
+      "batch": 2
+    },
+    {
+      "source": "ml_basics",
+      "claim": "Clustering is an example of unsupervised learning.",
+      "label": "Supported",
+      "batch": 2
+    },
+    {
+      "source": "ml_basics",
+      "claim": "Overfitting means a model performs poorly on new data.",
+      "label": "Supported",
+      "batch": 2
+    },
+    {
+      "source": "ml_basics",
+      "claim": "Recall measures how many of the actual positives are found.",
+      "label": "Supported",
+      "batch": 2
+    },
+    {
+      "source": "ml_basics",
+      "claim": "Unsupervised learning requires labeled data.",
+      "label": "Contradicted",
+      "batch": 2
+    },
+    {
+      "source": "ml_basics",
+      "claim": "Precision measures the share of actual positives that are found.",
+      "label": "Contradicted",
+      "batch": 2
+    },
+    {
+      "source": "ml_basics",
+      "claim": "Overfitting happens when a model learns too little from the training data.",
+      "label": "Contradicted",
+      "batch": 2
+    },
+    {
+      "source": "ml_basics",
+      "claim": "Reinforcement learning trains an agent to minimize a cumulative reward.",
+      "label": "Contradicted",
+      "batch": 2
+    },
+    {
+      "source": "ml_basics",
+      "claim": "Dropout is the best technique for preventing overfitting.",
+      "label": "Unsupported",
+      "batch": 2
+    },
+    {
+      "source": "ml_basics",
+      "claim": "Deep learning models always outperform decision trees.",
+      "label": "Unsupported",
+      "batch": 2
+    },
+    {
+      "source": "ml_basics",
+      "claim": "The F1 score is the harmonic mean of precision and recall.",
+      "label": "Unsupported",
+      "batch": 2
+    }
+  ]
+}

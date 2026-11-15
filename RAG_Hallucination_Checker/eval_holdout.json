@@ -1,0 +1,251 @@
+{
+  "_note": "HELD-OUT test set. Written after the verifier fixes were designed. Run it ONCE at the end and do not change any code or threshold after seeing the result. Same labelling rules as eval_data.json.",
+  "sources": {
+    "hostel_rules": "The Riverside Hostel gates close at 9:30 PM for first-year students and at 10:30 PM for senior students. Visitors are allowed only in the common hall between 4:00 PM and 6:00 PM on weekends. Each room is shared by three students. Laundry service is provided twice a week, on Tuesdays and Fridays. The mess serves breakfast from 7:30 to 9:00 AM, lunch from 12:30 to 2:00 PM and dinner from 7:30 to 9:00 PM. Students who return after closing time must register with the warden and may be fined 200 rupees. Cooking inside rooms is strictly prohibited.",
+    "nimbus_api": "Nimbus Cloud offers three pricing plans: Free, Pro and Enterprise. The Free plan allows 100 API requests per minute and 5 GB of storage. The Pro plan allows 1,000 API requests per minute and 100 GB of storage. Enterprise customers receive custom limits and a dedicated support engineer. API keys expire after 90 days and must be rotated. Requests that exceed the rate limit receive an HTTP 429 response. All data is encrypted in transit using TLS 1.3.",
+    "water_cycle": "The water cycle describes how water moves between the oceans, the atmosphere and the land. Evaporation occurs when heat from the Sun turns liquid water into water vapour. As water vapour rises and cools, it condenses to form clouds. Precipitation occurs when water falls from clouds as rain, snow or hail. Some of this water flows over land as runoff and returns to rivers and oceans, while some soaks into the ground as infiltration. Plants also release water vapour into the air through a process called transpiration.",
+    "techfest": "The Innovex Tech Fest will be held from 12 to 14 February at the Anna Auditorium. Day 1 features the inauguration and a keynote on artificial intelligence. Day 2 is dedicated to a 24-hour hackathon, which starts at 9:00 AM. Day 3 includes project presentations and the prize distribution. Teams may have a maximum of four members. The registration fee is 300 rupees per team, and registration closes on 5 February. The top three teams receive cash prizes of 20,000, 10,000 and 5,000 rupees respectively."
+  },
+  "claims": [
+    {
+      "source": "hostel_rules",
+      "claim": "First-year students must be inside the hostel by 9:30 PM.",
+      "label": "Supported",
+      "batch": 3
+    },
+    {
+      "source": "hostel_rules",
+      "claim": "Laundry service is available on Tuesdays and Fridays.",
+      "label": "Supported",
+      "batch": 3
+    },
+    {
+      "source": "hostel_rules",
+      "claim": "Visitors may meet students only in the common hall.",
+      "label": "Supported",
+      "batch": 3
+    },
+    {
+      "source": "hostel_rules",
+      "claim": "Senior students must return by 9:30 PM.",
+      "label": "Contradicted",
+      "batch": 3
+    },
+    {
+      "source": "hostel_rules",
+      "claim": "Each room is shared by two students.",
+      "label": "Contradicted",
+      "batch": 3
+    },
+    {
+      "source": "hostel_rules",
+      "claim": "Lunch is served from 7:30 to 9:00 AM.",
+      "label": "Contradicted",
+      "batch": 3
+    },
+    {
+      "source": "hostel_rules",
+      "claim": "Students may cook in their rooms with the warden's permission.",
+      "label": "Contradicted",
+      "batch": 3
+    },
+    {
+      "source": "hostel_rules",
+      "claim": "The hostel has a gym for residents.",
+      "label": "Unsupported",
+      "batch": 3
+    },
+    {
+      "source": "hostel_rules",
+      "claim": "Late returns are reported to parents.",
+      "label": "Unsupported",
+      "batch": 3
+    },
+    {
+      "source": "hostel_rules",
+      "claim": "The warden is available on call at night.",
+      "label": "Unsupported",
+      "batch": 3
+    },
+    {
+      "source": "nimbus_api",
+      "claim": "The Pro plan allows 1,000 API requests per minute.",
+      "label": "Supported",
+      "batch": 3
+    },
+    {
+      "source": "nimbus_api",
+      "claim": "API keys must be rotated every 90 days.",
+      "label": "Supported",
+      "batch": 3
+    },
+    {
+      "source": "nimbus_api",
+      "claim": "Exceeding the rate limit returns an HTTP 429 response.",
+      "label": "Supported",
+      "batch": 3
+    },
+    {
+      "source": "nimbus_api",
+      "claim": "The Free plan includes 100 GB of storage.",
+      "label": "Contradicted",
+      "batch": 3
+    },
+    {
+      "source": "nimbus_api",
+      "claim": "Enterprise customers have the same limits as Pro customers.",
+      "label": "Contradicted",
+      "batch": 3
+    },
+    {
+      "source": "nimbus_api",
+      "claim": "API keys never expire.",
+      "label": "Contradicted",
+      "batch": 3
+    },
+    {
+      "source": "nimbus_api",
+      "claim": "Data is encrypted in transit using TLS 1.0.",
+      "label": "Contradicted",
+      "batch": 3
+    },
+    {
+      "source": "nimbus_api",
+      "claim": "Nimbus Cloud offers a 30-day free trial of the Pro plan.",
+      "label": "Unsupported",
+      "batch": 3
+    },
+    {
+      "source": "nimbus_api",
+      "claim": "Pro plan storage can be expanded for an extra fee.",
+      "label": "Unsupported",
+      "batch": 3
+    },
+    {
+      "source": "nimbus_api",
+      "claim": "Nimbus Cloud data centers are located in Mumbai.",
+      "label": "Unsupported",
+      "batch": 3
+    },
+    {
+      "source": "water_cycle",
+      "claim": "Evaporation is driven by heat from the Sun.",
+      "label": "Supported",
+      "batch": 3
+    },
+    {
+      "source": "water_cycle",
+      "claim": "Clouds form when water vapour cools and condenses.",
+      "label": "Supported",
+      "batch": 3
+    },
+    {
+      "source": "water_cycle",
+      "claim": "Plants release water vapour through transpiration.",
+      "label": "Supported",
+      "batch": 3
+    },
+    {
+      "source": "water_cycle",
+      "claim": "Precipitation happens when water vapour rises from the ocean.",
+      "label": "Contradicted",
+      "batch": 3
+    },
+    {
+      "source": "water_cycle",
+      "claim": "Water vapour forms clouds as it rises and warms.",
+      "label": "Contradicted",
+      "batch": 3
+    },
+    {
+      "source": "water_cycle",
+      "claim": "Runoff is water that soaks into the ground.",
+      "label": "Contradicted",
+      "batch": 3
+    },
+    {
+      "source": "water_cycle",
+      "claim": "Transpiration is the process in which clouds release water as rain.",
+      "label": "Contradicted",
+      "batch": 3
+    },
+    {
+      "source": "water_cycle",
+      "claim": "About 97 percent of Earth's water is in the oceans.",
+      "label": "Unsupported",
+      "batch": 3
+    },
+    {
+      "source": "water_cycle",
+      "claim": "Groundwater can stay underground for thousands of years.",
+      "label": "Unsupported",
+      "batch": 3
+    },
+    {
+      "source": "water_cycle",
+      "claim": "Snow forms at temperatures below 0 degrees Celsius.",
+      "label": "Unsupported",
+      "batch": 3
+    },
+    {
+      "source": "techfest",
+      "claim": "The hackathon takes place on the second day.",
+      "label": "Supported",
+      "batch": 3
+    },
+    {
+      "source": "techfest",
+      "claim": "Teams can have at most four members.",
+      "label": "Supported",
+      "batch": 3
+    },
+    {
+      "source": "techfest",
+      "claim": "Registration for the fest closes on 5 February.",
+      "label": "Supported",
+      "batch": 3
+    },
+    {
+      "source": "techfest",
+      "claim": "The registration fee is 300 rupees per participant.",
+      "label": "Contradicted",
+      "batch": 3
+    },
+    {
+      "source": "techfest",
+      "claim": "The keynote on artificial intelligence is on the third day.",
+      "label": "Contradicted",
+      "batch": 3
+    },
+    {
+      "source": "techfest",
+      "claim": "The first prize is 5,000 rupees.",
+      "label": "Contradicted",
+      "batch": 3
+    },
+    {
+      "source": "techfest",
+      "claim": "The hackathon lasts 12 hours.",
+      "label": "Contradicted",
+      "batch": 3
+    },
+    {
+      "source": "techfest",
+      "claim": "Lunch is provided to all participants.",
+      "label": "Unsupported",
+      "batch": 3
+    },
+    {
+      "source": "techfest",
+      "claim": "Participants must bring their own laptops.",
+      "label": "Unsupported",
+      "batch": 3
+    },
+    {
+      "source": "techfest",
+      "claim": "The fest is organized by the Computer Science department.",
+      "label": "Unsupported",
+      "batch": 3
+    }
+  ]
+}

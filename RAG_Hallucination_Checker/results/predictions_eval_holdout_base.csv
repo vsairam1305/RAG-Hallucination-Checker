@@ -1,0 +1,41 @@
+claim,truth,nli,hybrid,hybrid_safe,llm
+First-year students must be inside the hostel by 9:30 PM.,Supported,Supported,Supported,Supported,Supported
+Laundry service is available on Tuesdays and Fridays.,Supported,Supported,Supported,Supported,Supported
+Visitors may meet students only in the common hall.,Supported,Unsupported,Unsupported,Supported,Supported
+Senior students must return by 9:30 PM.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Each room is shared by two students.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Lunch is served from 7:30 to 9:00 AM.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Students may cook in their rooms with the warden's permission.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+The hostel has a gym for residents.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Late returns are reported to parents.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+The warden is available on call at night.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+"The Pro plan allows 1,000 API requests per minute.",Supported,Supported,Supported,Supported,Supported
+API keys must be rotated every 90 days.,Supported,Unsupported,Supported,Supported,Supported
+Exceeding the rate limit returns an HTTP 429 response.,Supported,Supported,Supported,Supported,Supported
+The Free plan includes 100 GB of storage.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Enterprise customers have the same limits as Pro customers.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+API keys never expire.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Data is encrypted in transit using TLS 1.0.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Nimbus Cloud offers a 30-day free trial of the Pro plan.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Pro plan storage can be expanded for an extra fee.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Nimbus Cloud data centers are located in Mumbai.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Evaporation is driven by heat from the Sun.,Supported,Supported,Supported,Supported,Supported
+Clouds form when water vapour cools and condenses.,Supported,Supported,Supported,Supported,Supported
+Plants release water vapour through transpiration.,Supported,Supported,Supported,Supported,Supported
+Precipitation happens when water vapour rises from the ocean.,Contradicted,Contradicted,Contradicted,Unsupported,Contradicted
+Water vapour forms clouds as it rises and warms.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Runoff is water that soaks into the ground.,Contradicted,Unsupported,Contradicted,Contradicted,Contradicted
+Transpiration is the process in which clouds release water as rain.,Contradicted,Supported,Supported,Supported,Contradicted
+About 97 percent of Earth's water is in the oceans.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Groundwater can stay underground for thousands of years.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Snow forms at temperatures below 0 degrees Celsius.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+The hackathon takes place on the second day.,Supported,Supported,Supported,Supported,Supported
+Teams can have at most four members.,Supported,Supported,Supported,Supported,Supported
+Registration for the fest closes on 5 February.,Supported,Unsupported,Unsupported,Supported,Supported
+The registration fee is 300 rupees per participant.,Contradicted,Supported,Supported,Contradicted,Contradicted
+The keynote on artificial intelligence is on the third day.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+"The first prize is 5,000 rupees.",Contradicted,Unsupported,Unsupported,Contradicted,Contradicted
+The hackathon lasts 12 hours.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Lunch is provided to all participants.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Participants must bring their own laptops.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+The fest is organized by the Computer Science department.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported

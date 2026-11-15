@@ -1,0 +1,101 @@
+claim,truth,nli,hybrid,hybrid_safe,llm
+The scholarship is available to students with a CGPA of at least 8.5.,Supported,Supported,Supported,Supported,Supported
+The scholarship pays 60 percent of the tuition fee.,Supported,Supported,Supported,Supported,Supported
+"A student cannot hold two institute scholarships at once, and the scholarship must be renewed every year.",Supported,Unsupported,Supported,Supported,Supported
+Students from families earning more than 8 lakh rupees a year cannot apply.,Supported,Supported,Supported,Supported,Supported
+The scholarship covers hostel fees.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+The scholarship is withdrawn if the CGPA falls below 8.5.,Contradicted,Contradicted,Contradicted,Contradicted,Unsupported
+Applications close on 1 July.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Recipients receive a monthly stipend.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+The Dean of Student Affairs interviews every applicant.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Applicants must submit their income certificate online.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+The heart has four chambers.,Supported,Supported,Supported,Supported,Supported
+The right side of the heart sends blood to the lungs.,Supported,Supported,Supported,Supported,Supported
+Valves ensure blood moves in only one direction.,Supported,Supported,Supported,Supported,Supported
+The natural pacemaker is located in the right atrium.,Supported,Supported,Supported,Supported,Supported
+The left side of the heart pumps oxygen-poor blood to the lungs.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+The right ventricle has the thickest wall.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+A resting adult heart typically beats between 100 and 140 times per minute.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+A heart attack happens when a coronary artery is blocked.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+The heart of an adult weighs about 300 grams.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Regular exercise lowers the resting heart rate.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+White makes the first move.,Supported,Supported,Supported,Supported,Supported
+Each player starts with eight pawns.,Supported,Supported,Supported,Supported,Supported
+Pawns capture diagonally.,Supported,Supported,Supported,Supported,Supported
+Castling is not allowed when the king is in check.,Supported,Supported,Supported,Supported,Supported
+Black always moves first.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Pawns capture by moving straight forward.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+A game is drawn by stalemate when the king is in check and cannot escape.,Contradicted,Supported,Supported,Contradicted,Contradicted
+The bishop can move only on squares of one colour.,Unsupported,Contradicted,Contradicted,Unsupported,Unsupported
+A pawn that reaches the last rank is promoted.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+A player may claim a draw after three repetitions of the same position.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Level 1 charging works with a standard household socket.,Supported,Supported,Supported,Supported,Supported
+Level 2 charging adds roughly 30 kilometres of range every hour.,Supported,Supported,Supported,Supported,Supported
+Fast charging too often may wear out the battery sooner.,Supported,Supported,Supported,Supported,Supported
+Cold weather reduces the range of an electric vehicle.,Supported,Supported,Supported,Supported,Supported
+Level 1 charging adds about 30 kilometres of range per hour.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+DC fast charging takes several hours to reach 80 percent.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Fast charging is cheaper than the other charging levels.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+A typical battery lasts 8 to 10 years.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Regenerative braking returns some energy to the battery.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Most public chargers in India use the CCS2 connector.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+"A smart card costs 150 rupees, of which 50 rupees can be refunded.",Supported,Supported,Supported,Supported,Supported
+Children under five do not pay for travel.,Supported,Supported,Supported,Supported,Supported
+Trains run every 5 minutes during peak hours.,Supported,Supported,Supported,Supported,Supported
+Paying with a smart card is cheaper than paying with a paper token.,Supported,Supported,Supported,Supported,Supported
+The maximum fare is 10 rupees.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Senior citizens travel free.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Trains stop running at 9:00 PM.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Smart cards can be used on city buses.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Lost smart cards can be blocked through the helpline.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Peak hours are 8 to 10 AM and 5 to 7 PM.,Unsupported,Contradicted,Contradicted,Unsupported,Unsupported
+Carbon dioxide is one of the main greenhouse gases.,Supported,Supported,Supported,Supported,Supported
+Burning fossil fuels has increased atmospheric carbon dioxide.,Supported,Supported,Supported,Supported,Supported
+The oceans absorb some of the extra carbon dioxide.,Supported,Supported,Supported,Supported,Supported
+The greenhouse effect is caused only by human activity.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+"Without the greenhouse effect, Earth would be much warmer.",Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Methane traps less heat than carbon dioxide over a short period.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Oceans become cooler and less acidic as they absorb carbon dioxide.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+The last decade was the hottest on record.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Forests absorb carbon dioxide through photosynthesis.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Sea levels rise as the oceans warm.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Git was created by Linus Torvalds.,Supported,Supported,Supported,Supported,Supported
+git add moves changes into the staging area.,Supported,Supported,Supported,Supported,Supported
+A merge conflict happens when two branches edit the same part of a file differently.,Supported,Supported,Supported,Supported,Supported
+Git was created by Linus Torvalds in 2015.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+git push downloads changes from a remote repository.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+git commit moves changes into the staging area.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Git is a centralized version control system.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+GitHub is owned by Microsoft.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+git stash temporarily saves uncommitted changes.,Unsupported,Contradicted,Contradicted,Unsupported,Unsupported
+The default branch is always called main.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Gutenberg worked as a goldsmith in Mainz.,Supported,Supported,Supported,Supported,Supported
+Gutenberg's press was adapted from the screw press used for wine and olive oil.,Supported,Unsupported,Supported,Supported,Supported
+Gutenberg's oil-based ink worked better on metal type than water-based ink.,Supported,Supported,Supported,Supported,Supported
+Gutenberg developed his printing system in the 12th century.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+The Gutenberg Bible was printed around 1555.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Gutenberg used water-based ink for his press.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+"By 1500, presses were operating in fewer than 20 European cities.",Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Gutenberg went bankrupt after a lawsuit.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+The Gutenberg Bible was printed in Latin.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Printing reached India in the 16th century.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Vaccines help the body respond faster to a germ it meets later.,Supported,Unsupported,Supported,Supported,Supported
+Some vaccines require booster doses.,Supported,Supported,Supported,Supported,Supported
+Herd immunity protects people who cannot be vaccinated.,Supported,Contradicted,Contradicted,Supported,Supported
+Vaccines work by giving the person the disease in a mild form so that they become ill.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+"Vaccines create antibodies and memory cells, and no vaccine ever needs a booster.",Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Herd immunity occurs when very few people in a community are vaccinated.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Memory cells slow down the body's response to the real germ.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Vaccines are tested in three phases of clinical trials.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+The first vaccine was developed for smallpox.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Vaccines are free in government hospitals in India.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Meal claims are capped at 800 rupees per person and need original receipts submitted within 30 days.,Supported,Unsupported,Supported,Supported,Supported
+Premium economy is allowed on flights longer than 6 hours.,Supported,Supported,Supported,Supported,Supported
+Alcohol cannot be reimbursed.,Supported,Supported,Supported,Supported,Supported
+"Meals are reimbursed up to 8,000 rupees per person.",Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+"Claims above 20,000 rupees need approval from the finance director.",Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Business class is allowed on flights longer than 6 hours.,Contradicted,Unsupported,Contradicted,Contradicted,Contradicted
+Reimbursements are paid only once a year.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Employees must submit claims through the company app.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Foreign travel requires prior approval from HR.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+"Taxi fares are reimbursed up to 1,500 rupees per trip.",Unsupported,Unsupported,Unsupported,Unsupported,Unsupported

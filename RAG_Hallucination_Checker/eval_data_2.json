@@ -1,0 +1,617 @@
+{
+  "_note": "NEW 100-claim CHALLENGE set (10 new sources). Drafted with AI assistance AFTER the known failure types were identified, so it deliberately contains role/number/date swaps, partly-wrong compound claims, paraphrases, absolutes and multi-sentence support. Expect lower scores than on the earlier sets. Labels are judged ONLY against the source text (Unsupported = not stated in the source, even if true in the real world; any conflicting part = Contradicted). Review every label yourself. Run it once and do not change code or thresholds afterwards.",
+  "sources": {
+    "scholarship_rules": "The Kalam Merit Scholarship is awarded to undergraduate students of Hartwell Institute who maintain a CGPA of at least 8.5 in the previous academic year. Each year, 25 scholarships are awarded. The scholarship covers 60 percent of the tuition fee, but it does not cover hostel or exam fees. Students whose family income is above 8 lakh rupees per year are not eligible. Applications open on 1 July and close on 31 July. Recipients must renew the scholarship every year, and it is withdrawn if the CGPA falls below 8.0. A student can hold only one institute scholarship at a time. Results are published by the Dean of Student Affairs in the first week of September.",
+    "heart_basics": "The human heart has four chambers: two atria on top and two ventricles below. The right side of the heart receives oxygen-poor blood from the body and pumps it to the lungs. The left side receives oxygen-rich blood from the lungs and pumps it to the rest of the body. Valves between the chambers keep the blood flowing in one direction. The left ventricle has the thickest muscular wall because it must push blood around the whole body. A resting adult heart typically beats between 60 and 100 times per minute. The sinoatrial node, a small group of cells in the right atrium, acts as the natural pacemaker.",
+    "chess_rules": "In chess, each player starts with sixteen pieces: one king, one queen, two rooks, two bishops, two knights and eight pawns. White always moves first. A pawn moves forward one square, but on its first move it may advance two squares. Pawns capture diagonally. Castling is a special move in which the king moves two squares toward a rook and the rook jumps to the other side of the king. Castling is not allowed if the king has already moved or if the king is in check. A game ends in checkmate when the king is in check and cannot escape. A game is drawn by stalemate when the player to move has no legal move and the king is not in check.",
+    "ev_charging": "Electric vehicles are charged using three main levels of charging. Level 1 charging uses a standard household socket and adds about 5 kilometres of range per hour. Level 2 charging uses a dedicated 240-volt charger and adds about 30 kilometres of range per hour. DC fast charging can restore 80 percent of the battery in roughly 30 to 45 minutes, but it is more expensive. Frequent fast charging can degrade the battery faster over time. Most electric vehicles use lithium-ion batteries. Range decreases in very cold weather because the battery is less efficient and the cabin heater draws power.",
+    "metro_rules": "The Lakeside Metro uses smart cards for fares. A new smart card costs 150 rupees, of which 50 rupees is a refundable deposit. The minimum fare is 10 rupees and the maximum fare is 60 rupees. Passengers get a 10 percent discount on every trip when they pay with a smart card instead of a paper token. Children below 5 years travel free, while senior citizens above 60 years get a 50 percent concession on smart-card fares. Trains run from 5:30 AM to 11:00 PM, with a train every 5 minutes during peak hours and every 12 minutes at other times. Smart cards must be topped up at station kiosks or through the Lakeside Metro app.",
+    "greenhouse": "The greenhouse effect is a natural process in which certain gases in the atmosphere trap heat from the Sun. The main greenhouse gases are water vapour, carbon dioxide, methane and nitrous oxide. Without the greenhouse effect, Earth's average surface temperature would be far below freezing. Human activities such as burning fossil fuels and clearing forests have increased the amount of carbon dioxide in the atmosphere. Methane is released from sources such as livestock, rice paddies and landfills, and it traps more heat than carbon dioxide over a short period. Oceans absorb a large share of the extra heat and some of the carbon dioxide, which makes the water warmer and more acidic.",
+    "git_basics": "Git is a distributed version control system created by Linus Torvalds in 2005. A repository stores the full history of a project. The command git commit records a snapshot of the staged changes, and git add moves changes into the staging area. A branch is a separate line of development, and git merge combines the changes from one branch into another. The command git clone copies an existing repository, including its history, to a local machine. The command git push uploads local commits to a remote repository, while git pull downloads changes from a remote repository and merges them into the current branch. A merge conflict occurs when two branches change the same part of a file in different ways.",
+    "printing_press": "Johannes Gutenberg, a goldsmith from Mainz, developed a printing system using movable metal type in the mid-15th century. His press was adapted from screw presses used for making wine and olive oil. Gutenberg used an oil-based ink, which stuck to metal type better than the water-based inks used for woodblock printing. His most famous work is the Gutenberg Bible, printed around 1455. Printing spread quickly: by 1500, presses were operating in more than 200 European cities, and millions of books had been printed. Cheaper books increased literacy and helped the spread of new ideas during the Renaissance and the Reformation.",
+    "vaccines": "Vaccines prepare the immune system to fight a disease without causing the disease itself. A vaccine contains a weakened or inactivated germ, a piece of a germ, or instructions that teach the body to make a harmless piece of it. After vaccination, the immune system produces antibodies and memory cells. If the person later meets the real germ, the memory cells allow the body to respond faster and more strongly. Some vaccines need booster doses to keep protection high. When enough people in a community are vaccinated, the disease spreads less easily, which indirectly protects people who cannot be vaccinated. This is called herd immunity.",
+    "expense_policy": "Employees of Brightwave Technologies can claim reimbursement for business travel and client meals. All claims must be submitted within 30 days of the expense, together with original receipts. Meal expenses are reimbursed up to 800 rupees per person per meal. Air travel must be booked in economy class unless the flight is longer than 6 hours, in which case premium economy is allowed. Claims above 20,000 rupees need approval from a department head, and claims above 100,000 rupees need approval from the finance director. Reimbursements are paid in the next salary cycle after approval. Personal expenses, fines and alcohol are not reimbursable."
+  },
+  "claims": [
+    {
+      "source": "scholarship_rules",
+      "claim": "The scholarship is available to students with a CGPA of at least 8.5.",
+      "label": "Supported",
+      "batch": 4
+    },
+    {
+      "source": "scholarship_rules",
+      "claim": "The scholarship pays 60 percent of the tuition fee.",
+      "label": "Supported",
+      "batch": 4
+    },
+    {
+      "source": "scholarship_rules",
+      "claim": "A student cannot hold two institute scholarships at once, and the scholarship must be renewed every year.",
+      "label": "Supported",
+      "batch": 4
+    },
+    {
+      "source": "scholarship_rules",
+      "claim": "Students from families earning more than 8 lakh rupees a year cannot apply.",
+      "label": "Supported",
+      "batch": 4
+    },
+    {
+      "source": "scholarship_rules",
+      "claim": "The scholarship covers hostel fees.",
+      "label": "Contradicted",
+      "batch": 4
+    },
+    {
+      "source": "scholarship_rules",
+      "claim": "The scholarship is withdrawn if the CGPA falls below 8.5.",
+      "label": "Contradicted",
+      "batch": 4
+    },
+    {
+      "source": "scholarship_rules",
+      "claim": "Applications close on 1 July.",
+      "label": "Contradicted",
+      "batch": 4
+    },
+    {
+      "source": "scholarship_rules",
+      "claim": "Recipients receive a monthly stipend.",
+      "label": "Unsupported",
+      "batch": 4
+    },
+    {
+      "source": "scholarship_rules",
+      "claim": "The Dean of Student Affairs interviews every applicant.",
+      "label": "Unsupported",
+      "batch": 4
+    },
+    {
+      "source": "scholarship_rules",
+      "claim": "Applicants must submit their income certificate online.",
+      "label": "Unsupported",
+      "batch": 4
+    },
+    {
+      "source": "heart_basics",
+      "claim": "The heart has four chambers.",
+      "label": "Supported",
+      "batch": 4
+    },
+    {
+      "source": "heart_basics",
+      "claim": "The right side of the heart sends blood to the lungs.",
+      "label": "Supported",
+      "batch": 4
+    },
+    {
+      "source": "heart_basics",
+      "claim": "Valves ensure blood moves in only one direction.",
+      "label": "Supported",
+      "batch": 4
+    },
+    {
+      "source": "heart_basics",
+      "claim": "The natural pacemaker is located in the right atrium.",
+      "label": "Supported",
+      "batch": 4
+    },
+    {
+      "source": "heart_basics",
+      "claim": "The left side of the heart pumps oxygen-poor blood to the lungs.",
+      "label": "Contradicted",
+      "batch": 4
+    },
+    {
+      "source": "heart_basics",
+      "claim": "The right ventricle has the thickest wall.",
+      "label": "Contradicted",
+      "batch": 4
+    },
+    {
+      "source": "heart_basics",
+      "claim": "A resting adult heart typically beats between 100 and 140 times per minute.",
+      "label": "Contradicted",
+      "batch": 4
+    },
+    {
+      "source": "heart_basics",
+      "claim": "A heart attack happens when a coronary artery is blocked.",
+      "label": "Unsupported",
+      "batch": 4
+    },
+    {
+      "source": "heart_basics",
+      "claim": "The heart of an adult weighs about 300 grams.",
+      "label": "Unsupported",
+      "batch": 4
+    },
+    {
+      "source": "heart_basics",
+      "claim": "Regular exercise lowers the resting heart rate.",
+      "label": "Unsupported",
+      "batch": 4
+    },
+    {
+      "source": "chess_rules",
+      "claim": "White makes the first move.",
+      "label": "Supported",
+      "batch": 4
+    },
+    {
+      "source": "chess_rules",
+      "claim": "Each player starts with eight pawns.",
+      "label": "Supported",
+      "batch": 4
+    },
+    {
+      "source": "chess_rules",
+      "claim": "Pawns capture diagonally.",
+      "label": "Supported",
+      "batch": 4
+    },
+    {
+      "source": "chess_rules",
+      "claim": "Castling is not allowed when the king is in check.",
+      "label": "Supported",
+      "batch": 4
+    },
+    {
+      "source": "chess_rules",
+      "claim": "Black always moves first.",
+      "label": "Contradicted",
+      "batch": 4
+    },
+    {
+      "source": "chess_rules",
+      "claim": "Pawns capture by moving straight forward.",
+      "label": "Contradicted",
+      "batch": 4
+    },
+    {
+      "source": "chess_rules",
+      "claim": "A game is drawn by stalemate when the king is in check and cannot escape.",
+      "label": "Contradicted",
+      "batch": 4
+    },
+    {
+      "source": "chess_rules",
+      "claim": "The bishop can move only on squares of one colour.",
+      "label": "Unsupported",
+      "batch": 4
+    },
+    {
+      "source": "chess_rules",
+      "claim": "A pawn that reaches the last rank is promoted.",
+      "label": "Unsupported",
+      "batch": 4
+    },
+    {
+      "source": "chess_rules",
+      "claim": "A player may claim a draw after three repetitions of the same position.",
+      "label": "Unsupported",
+      "batch": 4
+    },
+    {
+      "source": "ev_charging",
+      "claim": "Level 1 charging works with a standard household socket.",
+      "label": "Supported",
+      "batch": 4
+    },
+    {
+      "source": "ev_charging",
+      "claim": "Level 2 charging adds roughly 30 kilometres of range every hour.",
+      "label": "Supported",
+      "batch": 4
+    },
+    {
+      "source": "ev_charging",
+      "claim": "Fast charging too often may wear out the battery sooner.",
+      "label": "Supported",
+      "batch": 4
+    },
+    {
+      "source": "ev_charging",
+      "claim": "Cold weather reduces the range of an electric vehicle.",
+      "label": "Supported",
+      "batch": 4
+    },
+    {
+      "source": "ev_charging",
+      "claim": "Level 1 charging adds about 30 kilometres of range per hour.",
+      "label": "Contradicted",
+      "batch": 4
+    },
+    {
+      "source": "ev_charging",
+      "claim": "DC fast charging takes several hours to reach 80 percent.",
+      "label": "Contradicted",
+      "batch": 4
+    },
+    {
+      "source": "ev_charging",
+      "claim": "Fast charging is cheaper than the other charging levels.",
+      "label": "Contradicted",
+      "batch": 4
+    },
+    {
+      "source": "ev_charging",
+      "claim": "A typical battery lasts 8 to 10 years.",
+      "label": "Unsupported",
+      "batch": 4
+    },
+    {
+      "source": "ev_charging",
+      "claim": "Regenerative braking returns some energy to the battery.",
+      "label": "Unsupported",
+      "batch": 4
+    },
+    {
+      "source": "ev_charging",
+      "claim": "Most public chargers in India use the CCS2 connector.",
+      "label": "Unsupported",
+      "batch": 4
+    },
+    {
+      "source": "metro_rules",
+      "claim": "A smart card costs 150 rupees, of which 50 rupees can be refunded.",
+      "label": "Supported",
+      "batch": 4
+    },
+    {
+      "source": "metro_rules",
+      "claim": "Children under five do not pay for travel.",
+      "label": "Supported",
+      "batch": 4
+    },
+    {
+      "source": "metro_rules",
+      "claim": "Trains run every 5 minutes during peak hours.",
+      "label": "Supported",
+      "batch": 4
+    },
+    {
+      "source": "metro_rules",
+      "claim": "Paying with a smart card is cheaper than paying with a paper token.",
+      "label": "Supported",
+      "batch": 4
+    },
+    {
+      "source": "metro_rules",
+      "claim": "The maximum fare is 10 rupees.",
+      "label": "Contradicted",
+      "batch": 4
+    },
+    {
+      "source": "metro_rules",
+      "claim": "Senior citizens travel free.",
+      "label": "Contradicted",
+      "batch": 4
+    },
+    {
+      "source": "metro_rules",
+      "claim": "Trains stop running at 9:00 PM.",
+      "label": "Contradicted",
+      "batch": 4
+    },
+    {
+      "source": "metro_rules",
+      "claim": "Smart cards can be used on city buses.",
+      "label": "Unsupported",
+      "batch": 4
+    },
+    {
+      "source": "metro_rules",
+      "claim": "Lost smart cards can be blocked through the helpline.",
+      "label": "Unsupported",
+      "batch": 4
+    },
+    {
+      "source": "metro_rules",
+      "claim": "Peak hours are 8 to 10 AM and 5 to 7 PM.",
+      "label": "Unsupported",
+      "batch": 4
+    },
+    {
+      "source": "greenhouse",
+      "claim": "Carbon dioxide is one of the main greenhouse gases.",
+      "label": "Supported",
+      "batch": 4
+    },
+    {
+      "source": "greenhouse",
+      "claim": "Burning fossil fuels has increased atmospheric carbon dioxide.",
+      "label": "Supported",
+      "batch": 4
+    },
+    {
+      "source": "greenhouse",
+      "claim": "The oceans absorb some of the extra carbon dioxide.",
+      "label": "Supported",
+      "batch": 4
+    },
+    {
+      "source": "greenhouse",
+      "claim": "The greenhouse effect is caused only by human activity.",
+      "label": "Contradicted",
+      "batch": 4
+    },
+    {
+      "source": "greenhouse",
+      "claim": "Without the greenhouse effect, Earth would be much warmer.",
+      "label": "Contradicted",
+      "batch": 4
+    },
+    {
+      "source": "greenhouse",
+      "claim": "Methane traps less heat than carbon dioxide over a short period.",
+      "label": "Contradicted",
+      "batch": 4
+    },
+    {
+      "source": "greenhouse",
+      "claim": "Oceans become cooler and less acidic as they absorb carbon dioxide.",
+      "label": "Contradicted",
+      "batch": 4
+    },
+    {
+      "source": "greenhouse",
+      "claim": "The last decade was the hottest on record.",
+      "label": "Unsupported",
+      "batch": 4
+    },
+    {
+      "source": "greenhouse",
+      "claim": "Forests absorb carbon dioxide through photosynthesis.",
+      "label": "Unsupported",
+      "batch": 4
+    },
+    {
+      "source": "greenhouse",
+      "claim": "Sea levels rise as the oceans warm.",
+      "label": "Unsupported",
+      "batch": 4
+    },
+    {
+      "source": "git_basics",
+      "claim": "Git was created by Linus Torvalds.",
+      "label": "Supported",
+      "batch": 4
+    },
+    {
+      "source": "git_basics",
+      "claim": "git add moves changes into the staging area.",
+      "label": "Supported",
+      "batch": 4
+    },
+    {
+      "source": "git_basics",
+      "claim": "A merge conflict happens when two branches edit the same part of a file differently.",
+      "label": "Supported",
+      "batch": 4
+    },
+    {
+      "source": "git_basics",
+      "claim": "Git was created by Linus Torvalds in 2015.",
+      "label": "Contradicted",
+      "batch": 4
+    },
+    {
+      "source": "git_basics",
+      "claim": "git push downloads changes from a remote repository.",
+      "label": "Contradicted",
+      "batch": 4
+    },
+    {
+      "source": "git_basics",
+      "claim": "git commit moves changes into the staging area.",
+      "label": "Contradicted",
+      "batch": 4
+    },
+    {
+      "source": "git_basics",
+      "claim": "Git is a centralized version control system.",
+      "label": "Contradicted",
+      "batch": 4
+    },
+    {
+      "source": "git_basics",
+      "claim": "GitHub is owned by Microsoft.",
+      "label": "Unsupported",
+      "batch": 4
+    },
+    {
+      "source": "git_basics",
+      "claim": "git stash temporarily saves uncommitted changes.",
+      "label": "Unsupported",
+      "batch": 4
+    },
+    {
+      "source": "git_basics",
+      "claim": "The default branch is always called main.",
+      "label": "Unsupported",
+      "batch": 4
+    },
+    {
+      "source": "printing_press",
+      "claim": "Gutenberg worked as a goldsmith in Mainz.",
+      "label": "Supported",
+      "batch": 4
+    },
+    {
+      "source": "printing_press",
+      "claim": "Gutenberg's press was adapted from the screw press used for wine and olive oil.",
+      "label": "Supported",
+      "batch": 4
+    },
+    {
+      "source": "printing_press",
+      "claim": "Gutenberg's oil-based ink worked better on metal type than water-based ink.",
+      "label": "Supported",
+      "batch": 4
+    },
+    {
+      "source": "printing_press",
+      "claim": "Gutenberg developed his printing system in the 12th century.",
+      "label": "Contradicted",
+      "batch": 4
+    },
+    {
+      "source": "printing_press",
+      "claim": "The Gutenberg Bible was printed around 1555.",
+      "label": "Contradicted",
+      "batch": 4
+    },
+    {
+      "source": "printing_press",
+      "claim": "Gutenberg used water-based ink for his press.",
+      "label": "Contradicted",
+      "batch": 4
+    },
+    {
+      "source": "printing_press",
+      "claim": "By 1500, presses were operating in fewer than 20 European cities.",
+      "label": "Contradicted",
+      "batch": 4
+    },
+    {
+      "source": "printing_press",
+      "claim": "Gutenberg went bankrupt after a lawsuit.",
+      "label": "Unsupported",
+      "batch": 4
+    },
+    {
+      "source": "printing_press",
+      "claim": "The Gutenberg Bible was printed in Latin.",
+      "label": "Unsupported",
+      "batch": 4
+    },
+    {
+      "source": "printing_press",
+      "claim": "Printing reached India in the 16th century.",
+      "label": "Unsupported",
+      "batch": 4
+    },
+    {
+      "source": "vaccines",
+      "claim": "Vaccines help the body respond faster to a germ it meets later.",
+      "label": "Supported",
+      "batch": 4
+    },
+    {
+      "source": "vaccines",
+      "claim": "Some vaccines require booster doses.",
+      "label": "Supported",
+      "batch": 4
+    },
+    {
+      "source": "vaccines",
+      "claim": "Herd immunity protects people who cannot be vaccinated.",
+      "label": "Supported",
+      "batch": 4
+    },
+    {
+      "source": "vaccines",
+      "claim": "Vaccines work by giving the person the disease in a mild form so that they become ill.",
+      "label": "Contradicted",
+      "batch": 4
+    },
+    {
+      "source": "vaccines",
+      "claim": "Vaccines create antibodies and memory cells, and no vaccine ever needs a booster.",
+      "label": "Contradicted",
+      "batch": 4
+    },
+    {
+      "source": "vaccines",
+      "claim": "Herd immunity occurs when very few people in a community are vaccinated.",
+      "label": "Contradicted",
+      "batch": 4
+    },
+    {
+      "source": "vaccines",
+      "claim": "Memory cells slow down the body's response to the real germ.",
+      "label": "Contradicted",
+      "batch": 4
+    },
+    {
+      "source": "vaccines",
+      "claim": "Vaccines are tested in three phases of clinical trials.",
+      "label": "Unsupported",
+      "batch": 4
+    },
+    {
+      "source": "vaccines",
+      "claim": "The first vaccine was developed for smallpox.",
+      "label": "Unsupported",
+      "batch": 4
+    },
+    {
+      "source": "vaccines",
+      "claim": "Vaccines are free in government hospitals in India.",
+      "label": "Unsupported",
+      "batch": 4
+    },
+    {
+      "source": "expense_policy",
+      "claim": "Meal claims are capped at 800 rupees per person and need original receipts submitted within 30 days.",
+      "label": "Supported",
+      "batch": 4
+    },
+    {
+      "source": "expense_policy",
+      "claim": "Premium economy is allowed on flights longer than 6 hours.",
+      "label": "Supported",
+      "batch": 4
+    },
+    {
+      "source": "expense_policy",
+      "claim": "Alcohol cannot be reimbursed.",
+      "label": "Supported",
+      "batch": 4
+    },
+    {
+      "source": "expense_policy",
+      "claim": "Meals are reimbursed up to 8,000 rupees per person.",
+      "label": "Contradicted",
+      "batch": 4
+    },
+    {
+      "source": "expense_policy",
+      "claim": "Claims above 20,000 rupees need approval from the finance director.",
+      "label": "Contradicted",
+      "batch": 4
+    },
+    {
+      "source": "expense_policy",
+      "claim": "Business class is allowed on flights longer than 6 hours.",
+      "label": "Contradicted",
+      "batch": 4
+    },
+    {
+      "source": "expense_policy",
+      "claim": "Reimbursements are paid only once a year.",
+      "label": "Contradicted",
+      "batch": 4
+    },
+    {
+      "source": "expense_policy",
+      "claim": "Employees must submit claims through the company app.",
+      "label": "Unsupported",
+      "batch": 4
+    },
+    {
+      "source": "expense_policy",
+      "claim": "Foreign travel requires prior approval from HR.",
+      "label": "Unsupported",
+      "batch": 4
+    },
+    {
+      "source": "expense_policy",
+      "claim": "Taxi fares are reimbursed up to 1,500 rupees per trip.",
+      "label": "Unsupported",
+      "batch": 4
+    }
+  ]
+}

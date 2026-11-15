@@ -1,0 +1,101 @@
+claim,truth,nli,llm,hybrid,hybrid_safe
+Photosynthesis converts light energy into chemical energy.,Supported,Supported,Supported,Supported,Supported
+Chlorophyll is a green pigment found in chloroplasts.,Supported,Supported,Supported,Supported,Supported
+Oxygen is released as a by-product of photosynthesis.,Supported,Supported,Supported,Supported,Supported
+Photosynthesis releases carbon dioxide as a by-product.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+The Calvin cycle takes place in the thylakoid membranes.,Contradicted,Supported,Contradicted,Supported,Supported
+"In plants, photosynthesis occurs mostly in the roots.",Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Photosynthesis was first described by Jan Ingenhousz in 1779.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+C4 plants are more efficient than other plants in hot climates.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Chlorophyll absorbs mostly green light.,Unsupported,Contradicted,Unsupported,Contradicted,Unsupported
+Chandrayaan-3 was launched on 14 July 2023.,Supported,Supported,Supported,Supported,Supported
+The lander of Chandrayaan-3 was named Vikram.,Supported,Supported,Supported,Supported,Supported
+India became the fourth country to soft-land on the Moon.,Supported,Supported,Supported,Supported,Supported
+Chandrayaan-3 landed on the Moon on 23 July 2023.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+The rover of Chandrayaan-3 was named Vikram.,Contradicted,Supported,Contradicted,Supported,Supported
+The Chandrayaan-3 mission was planned to last for one year.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+The Chandrayaan-3 mission cost about 615 crore rupees.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+The Chandrayaan-3 landing was broadcast live on national television.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+The Pragyan rover travelled more than 100 metres on the lunar surface.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Adults generally need seven to nine hours of sleep per night.,Supported,Supported,Supported,Supported,Supported
+Most dreaming happens during REM sleep.,Supported,Supported,Supported,Supported,Supported
+Caffeine consumed late in the day can disrupt sleep.,Supported,Supported,Supported,Supported,Supported
+Sleep cycles last about 30 minutes.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Teenagers need less sleep than adults.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Chronic sleep deprivation has no link to heart disease.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+A 20-minute nap improves alertness.,Unsupported,Contradicted,Unsupported,Contradicted,Unsupported
+Melatonin supplements are safe for children.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Blue light from phones delays sleep onset.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Python was created by Guido van Rossum.,Supported,Supported,Supported,Supported,Supported
+Python uses indentation to define blocks of code.,Supported,Supported,Supported,Supported,Supported
+PyPI is a repository of third-party Python packages.,Supported,Supported,Supported,Supported,Supported
+Python was first released in 2005.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Python is a statically typed language.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Python supports only object-oriented programming.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Python is the most popular programming language in the world.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Python 3 was released in 2008.,Unsupported,Contradicted,Unsupported,Contradicted,Unsupported
+Python is slower than C++ in most benchmarks.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Chennai is the capital of Tamil Nadu.,Supported,Supported,Supported,Supported,Supported
+Chennai was formerly called Madras.,Supported,Supported,Supported,Supported,Supported
+Most of Chennai's rainfall comes from the northeast monsoon.,Supported,Supported,Supported,Supported,Supported
+Chennai is located on the Arabian Sea.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Chennai is the capital of Karnataka.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Chennai receives most of its rainfall during the southwest monsoon.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Chennai has a population of over 10 million people.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Chennai Central railway station opened in 1873.,Unsupported,Contradicted,Unsupported,Contradicted,Unsupported
+The Madras High Court is located in Chennai.,Unsupported,Contradicted,Unsupported,Contradicted,Unsupported
+The library is open until 8:00 PM on weekdays.,Supported,Supported,Supported,Supported,Supported
+Students can borrow four books for 14 days at a time.,Supported,Supported,Supported,Supported,Supported
+Faculty members can keep borrowed books for 30 days.,Supported,Supported,Supported,Supported,Supported
+Journals may not be taken out of the library.,Supported,Supported,Supported,Supported,Supported
+The library is open on Saturdays until 4:00 PM and also on Sundays.,Contradicted,Unsupported,Contradicted,Contradicted,Contradicted
+Students may keep borrowed books for 30 days.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Faculty members can borrow four books at a time.,Contradicted,Contradicted,Supported,Contradicted,Supported
+The fine for an overdue book is 50 rupees per day.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+The library offers free Wi-Fi to students.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Students can renew a borrowed book twice online.,Unsupported,Contradicted,Unsupported,Contradicted,Unsupported
+Lost books must be reported within 7 days.,Unsupported,Contradicted,Unsupported,Contradicted,Unsupported
+Unopened products can be returned within 10 days.,Supported,Supported,Supported,Supported,Supported
+Gift cards cannot be refunded.,Supported,Supported,Supported,Supported,Supported
+Refunds are issued only after the returned product passes inspection.,Supported,Unsupported,Supported,Supported,Supported
+A return requires the original invoice.,Supported,Supported,Supported,Supported,Supported
+Defective products have a 10-day replacement window.,Contradicted,Supported,Contradicted,Supported,Supported
+Opened products can always be returned.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Customers never have to pay return shipping charges.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Refunds are issued within 2 business days.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Zentra Electronics offers free installation for large appliances.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+"Refunds above 10,000 rupees need manager approval.",Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Customers can track the status of a return through the Zentra app.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Jupiter is the largest planet in the Solar System.,Supported,Contradicted,Supported,Contradicted,Supported
+Mars has two moons.,Supported,Supported,Supported,Supported,Supported
+Venus is the hottest planet because of its dense carbon dioxide atmosphere.,Supported,Supported,Supported,Supported,Supported
+Neptune is the farthest of the eight planets from the Sun.,Supported,Supported,Supported,Supported,Supported
+Mercury is the farthest planet from the Sun.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Mars has three moons.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Saturn has no rings.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+A day on Venus is shorter than its year.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Jupiter has at least 90 known moons.,Unsupported,Contradicted,Unsupported,Contradicted,Unsupported
+Pluto was reclassified as a dwarf planet in 2006.,Unsupported,Contradicted,Unsupported,Contradicted,Unsupported
+Mercury has no atmosphere.,Unsupported,Contradicted,Unsupported,Contradicted,Unsupported
+UPI was developed by NPCI and launched in 2016.,Supported,Supported,Supported,Supported,Supported
+"UPI transactions are available 24 hours a day, every day of the year.",Supported,Unsupported,Supported,Supported,Supported
+Users can link several bank accounts in one UPI app.,Supported,Supported,Supported,Supported,Supported
+Merchants can accept UPI payments by displaying a QR code.,Supported,Supported,Supported,Supported,Supported
+UPI was launched in 2012.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+UPI is regulated by the Securities and Exchange Board of India.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+UPI transfers are processed only in batches at the end of the day.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+UPI was developed by the Reserve Bank of India.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+UPI transactions are free of charge for all users.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+UPI processed over 10 billion transactions in a single month.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+UPI is available for payments in Singapore.,Unsupported,Contradicted,Unsupported,Contradicted,Unsupported
+Supervised learning uses labeled examples.,Supported,Supported,Supported,Supported,Supported
+Clustering is an example of unsupervised learning.,Supported,Supported,Supported,Supported,Supported
+Overfitting means a model performs poorly on new data.,Supported,Supported,Supported,Supported,Supported
+Recall measures how many of the actual positives are found.,Supported,Supported,Supported,Supported,Supported
+Unsupervised learning requires labeled data.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Precision measures the share of actual positives that are found.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Overfitting happens when a model learns too little from the training data.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Reinforcement learning trains an agent to minimize a cumulative reward.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Dropout is the best technique for preventing overfitting.,Unsupported,Contradicted,Unsupported,Contradicted,Unsupported
+Deep learning models always outperform decision trees.,Unsupported,Contradicted,Unsupported,Contradicted,Unsupported
+The F1 score is the harmonic mean of precision and recall.,Unsupported,Contradicted,Unsupported,Contradicted,Unsupported
