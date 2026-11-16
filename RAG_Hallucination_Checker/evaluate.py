@@ -4,17 +4,16 @@ Run:  python evaluate.py --data eval_holdout.json --nli-model base --tag holdout
       python evaluate.py --nli-model small --modes nli hybrid hybrid_safe --tag dev_small
       python evaluate.py --modes nli hybrid          (skip LLM-heavy modes)
       python evaluate.py --sleep 2                   (pause after each LLM call; helps with free-tier limits)
-Modes: nli, llm, hybrid, hybrid_safe (add _v2 for the detail-checking prompt, e.g. llm_v2, hybrid_safe_v2).
+Modes: nli, llm, hybrid, hybrid_safe.
 Results are saved as results/summary_<tag>.md and results/predictions_<tag>.csv.
 """
+
 import argparse
 import csv
 import json
 import os
 import time
-
 from sklearn.metrics import accuracy_score, confusion_matrix, f1_score, precision_recall_fscore_support
-
 from pipeline import build_retriever, check_claims
 
 LABELS = ["Supported", "Unsupported", "Contradicted"]
@@ -48,7 +47,7 @@ def main():
     ap.add_argument("--sleep", type=float, default=0.5)
     ap.add_argument("--batches", nargs="+", type=int, default=None,
                     help="only evaluate these batch numbers (1,2 = dev set, 3 = held-out)")
-    ap.add_argument("--data", default=os.path.join(BASE, "eval_data_2.json"))
+    ap.add_argument("--data", default=os.path.join(BASE, "test_data/eval_data_3.json"))
     ap.add_argument("--nli-model", default="base", help="small | base | any Hugging Face model id")
     ap.add_argument("--tag", default=None, help="name for the result files, e.g. dev_base")
     args = ap.parse_args()
@@ -74,6 +73,7 @@ def main():
 
         acc = accuracy_score(truth, preds)
         macro = f1_score(truth, preds, labels=LABELS, average="macro", zero_division=0)
+
         # Hallucination detection: positive = Unsupported or Contradicted
         t_bad = [t != "Supported" for t in truth]
         p_bad = [p != "Supported" for p in preds]

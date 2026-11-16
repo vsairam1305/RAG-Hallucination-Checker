@@ -1,4 +1,4 @@
-"""test 2 check: run `python day2_test.py` (no API key needed)."""
+"""test 2 check: Retriever """
 import sys
 from pathlib import Path
 

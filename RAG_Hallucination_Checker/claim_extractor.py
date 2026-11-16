@@ -1,4 +1,5 @@
-"""Step 1 of the pipeline: split an AI answer into atomic, standalone claims."""
+#Step 1: of the pipeline: split an AI answer into atomic, standalone claims.
+
 import json
 import re
 

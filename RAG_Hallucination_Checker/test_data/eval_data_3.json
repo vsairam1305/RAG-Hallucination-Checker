@@ -1,0 +1,617 @@
+{
+  "_note": "NEW 100-claim set B (10 new sources, different from every earlier set). Drafted with AI assistance. Unlike eval_new100.json it is a MIX: mostly ordinary, realistic claims plus a smaller share of tricky ones (swaps, partly-wrong compounds, absolutes). Labels are judged ONLY against the source text (Unsupported = not stated in the source, even if true in the real world; any conflicting part = Contradicted). Review every label yourself. Run it once and do not change code or thresholds afterwards.",
+  "sources": {
+    "apartment_rules": "The Maple Court Residents' Association has the following rules for the apartment complex. Quiet hours are from 10:00 PM to 6:00 AM on all days. Visitor vehicles may be parked in the guest area for up to 24 hours; longer stays need written permission from the secretary. Each flat is allotted one covered parking slot, and a second slot can be rented for 1,500 rupees per month. Pets are allowed, but dogs must be kept on a leash in common areas. The clubhouse can be booked for private events up to 30 days in advance, with a refundable deposit of 5,000 rupees. Maintenance charges are due on the 5th of every month, and a late fee of 2 percent is added after the 15th. Construction or renovation work is permitted only between 9:00 AM and 5:00 PM on weekdays.",
+    "laptop_spec": "The Aurora X14 is a 14-inch laptop designed for students and professionals. It has a 1920 by 1200 display with a 60 Hz refresh rate and weighs 1.4 kilograms. The laptop is powered by an eight-core processor and comes with 16 GB of RAM, which cannot be upgraded because it is soldered to the motherboard. Storage is a 512 GB solid-state drive. The 56 Wh battery provides up to 12 hours of video playback. Ports include two USB-C ports with Thunderbolt support, one USB-A port, one HDMI port and a headphone jack. There is no built-in SD card reader. The Aurora X14 comes with a one-year warranty, which can be extended to three years for an additional fee.",
+    "monsoon_india": "The southwest monsoon is the main rainy season in India, lasting roughly from June to September. It usually arrives first on the Kerala coast around 1 June and then advances northward, covering the whole country by about 8 July. The monsoon is driven by the difference in temperature between the heated land and the cooler Indian Ocean, which pulls moist air towards the land. The Western Ghats force the moist air upward, causing heavy rainfall on their windward side. The monsoon begins to withdraw from northwest India in September. The northeast monsoon, which brings rain mainly to Tamil Nadu and coastal Andhra Pradesh, occurs from October to December. About 70 percent of India's annual rainfall comes from the southwest monsoon.",
+    "blockchain_basics": "A blockchain is a shared digital ledger that records transactions in groups called blocks. Each block contains a cryptographic hash of the previous block, which links the blocks together in a chain. Because changing one block would change its hash and break every later link, past records are very hard to alter. Blockchains are maintained by many computers, called nodes, rather than by a single central authority. In Bitcoin, new blocks are added through a process called mining, which requires solving a computational puzzle. Bitcoin was introduced in 2008 in a paper by a person or group using the name Satoshi Nakamoto. A smart contract is a program stored on a blockchain that runs automatically when its conditions are met.",
+    "diabetes_basics": "Diabetes is a condition in which the body cannot properly control the level of glucose in the blood. In type 1 diabetes, the immune system destroys the insulin-producing cells of the pancreas, so the body makes little or no insulin. In type 2 diabetes, the body becomes resistant to insulin or does not make enough of it. Type 2 is more common than type 1 and is often linked to excess body weight and low physical activity. Common symptoms include increased thirst, frequent urination and tiredness. People with type 1 diabetes need to take insulin every day. Doctors diagnose diabetes with blood tests, such as the fasting blood glucose test and the HbA1c test, which reflects average blood glucose over about three months. Long-term high blood glucose can damage the eyes, kidneys, nerves and heart.",
+    "airline_baggage": "SkyBridge Airlines allows one cabin bag and one personal item per passenger on domestic flights. The cabin bag must weigh no more than 7 kilograms and fit within 55 by 35 by 25 centimetres. Checked baggage allowance is 15 kilograms for Economy and 25 kilograms for Business. Excess baggage is charged at 500 rupees per kilogram if paid at the airport, but only 350 rupees per kilogram if prepaid online at least 24 hours before departure. Infants under two years who do not occupy a seat may carry one foldable stroller free of charge. Power banks must be carried in cabin baggage and are not allowed in checked baggage. Sports equipment such as cricket bats is treated as checked baggage and counts toward the allowance.",
+    "roman_empire": "The Roman Republic gave way to the Roman Empire after Octavian, the adopted heir of Julius Caesar, defeated his rivals. In 27 BC the Senate gave him the title Augustus, and he became the first Roman emperor. His reign began a long period of relative peace and stability across the Mediterranean known as the Pax Romana, which lasted about 200 years. Roman engineers built an extensive network of roads, aqueducts and public baths. Latin spread across the western provinces, while Greek remained the common language in the eastern part of the empire. In 395 AD the empire was permanently divided into western and eastern halves. The western half fell in 476 AD, when its last emperor was deposed, while the eastern half, later called the Byzantine Empire, survived until 1453.",
+    "solar_panels": "A solar panel converts sunlight into electricity using photovoltaic cells, which are usually made of silicon. When sunlight hits a cell, it knocks electrons loose, creating a flow of direct current (DC). An inverter then converts the DC electricity into alternating current (AC), which is used by most household appliances. Typical residential panels have an efficiency of 18 to 22 percent, meaning they convert that share of the sunlight that reaches them into electricity. Panel output falls as temperature rises, so panels can produce less power on very hot days. A grid-connected system can send surplus electricity to the grid, and in many places the owner receives credit for it through net metering. Most manufacturers guarantee that panels will still produce at least 80 percent of their original output after 25 years.",
+    "restaurant_faq": "Spice Route is open every day from 11:30 AM to 10:30 PM, except on Mondays, when it opens only for dinner at 6:00 PM. Reservations are recommended on weekends and can be made by phone or on the website. Groups of 8 or more must pay a booking deposit of 200 rupees per person, which is adjusted against the final bill. All dishes are marked as vegetarian or non-vegetarian on the menu, and dishes containing nuts carry a special label. The restaurant offers home delivery within 5 kilometres, with free delivery on orders above 600 rupees. Delivery usually takes 40 to 50 minutes. Tables are held for 15 minutes after the reservation time before they are released to other guests.",
+    "rag_intro": "Retrieval-augmented generation, or RAG, combines a language model with a search component. When a question arrives, the retriever finds relevant passages from a document collection, and these passages are added to the prompt given to the language model. The model then writes its answer using the retrieved text as context. RAG helps reduce hallucinations because the model can ground its answer in real documents, but it does not eliminate them. Documents are usually split into chunks and converted into embeddings, which are numerical vectors stored in a vector database. The retriever finds chunks whose embeddings are closest to the embedding of the question. The quality of a RAG system depends on both the retrieval step and the generation step."
+  },
+  "claims": [
+    {
+      "source": "apartment_rules",
+      "claim": "Quiet hours run from 10 PM to 6 AM every day.",
+      "label": "Supported",
+      "batch": 5
+    },
+    {
+      "source": "apartment_rules",
+      "claim": "Guests can leave their vehicles in the guest parking area for up to a day.",
+      "label": "Supported",
+      "batch": 5
+    },
+    {
+      "source": "apartment_rules",
+      "claim": "A second parking slot costs 1,500 rupees a month.",
+      "label": "Supported",
+      "batch": 5
+    },
+    {
+      "source": "apartment_rules",
+      "claim": "Dogs must be kept on a leash in the common areas.",
+      "label": "Supported",
+      "batch": 5
+    },
+    {
+      "source": "apartment_rules",
+      "claim": "Each flat gets one covered parking slot, and a second slot is free.",
+      "label": "Contradicted",
+      "batch": 5
+    },
+    {
+      "source": "apartment_rules",
+      "claim": "Maintenance charges are due on the 15th of each month.",
+      "label": "Contradicted",
+      "batch": 5
+    },
+    {
+      "source": "apartment_rules",
+      "claim": "Renovation work is allowed on weekends from 9 AM to 5 PM.",
+      "label": "Contradicted",
+      "batch": 5
+    },
+    {
+      "source": "apartment_rules",
+      "claim": "The complex has a swimming pool.",
+      "label": "Unsupported",
+      "batch": 5
+    },
+    {
+      "source": "apartment_rules",
+      "claim": "Residents must register their pets with the association.",
+      "label": "Unsupported",
+      "batch": 5
+    },
+    {
+      "source": "apartment_rules",
+      "claim": "Smoking is banned in the clubhouse.",
+      "label": "Unsupported",
+      "batch": 5
+    },
+    {
+      "source": "laptop_spec",
+      "claim": "The Aurora X14 weighs 1.4 kilograms.",
+      "label": "Supported",
+      "batch": 5
+    },
+    {
+      "source": "laptop_spec",
+      "claim": "The RAM in the Aurora X14 cannot be upgraded.",
+      "label": "Supported",
+      "batch": 5
+    },
+    {
+      "source": "laptop_spec",
+      "claim": "The laptop has a headphone jack.",
+      "label": "Supported",
+      "batch": 5
+    },
+    {
+      "source": "laptop_spec",
+      "claim": "The warranty can be extended to three years for an extra charge.",
+      "label": "Supported",
+      "batch": 5
+    },
+    {
+      "source": "laptop_spec",
+      "claim": "The Aurora X14 has a 120 Hz display.",
+      "label": "Contradicted",
+      "batch": 5
+    },
+    {
+      "source": "laptop_spec",
+      "claim": "The laptop has a built-in SD card reader.",
+      "label": "Contradicted",
+      "batch": 5
+    },
+    {
+      "source": "laptop_spec",
+      "claim": "The battery provides up to 20 hours of video playback.",
+      "label": "Contradicted",
+      "batch": 5
+    },
+    {
+      "source": "laptop_spec",
+      "claim": "The laptop has a backlit keyboard.",
+      "label": "Unsupported",
+      "batch": 5
+    },
+    {
+      "source": "laptop_spec",
+      "claim": "The Aurora X14 includes a dedicated graphics card.",
+      "label": "Unsupported",
+      "batch": 5
+    },
+    {
+      "source": "laptop_spec",
+      "claim": "The laptop comes with Windows pre-installed.",
+      "label": "Unsupported",
+      "batch": 5
+    },
+    {
+      "source": "monsoon_india",
+      "claim": "The southwest monsoon usually reaches Kerala around 1 June.",
+      "label": "Supported",
+      "batch": 5
+    },
+    {
+      "source": "monsoon_india",
+      "claim": "The Western Ghats cause heavy rain on their windward side.",
+      "label": "Supported",
+      "batch": 5
+    },
+    {
+      "source": "monsoon_india",
+      "claim": "Tamil Nadu gets rain from the northeast monsoon between October and December.",
+      "label": "Supported",
+      "batch": 5
+    },
+    {
+      "source": "monsoon_india",
+      "claim": "Most of India's annual rainfall comes from the southwest monsoon.",
+      "label": "Supported",
+      "batch": 5
+    },
+    {
+      "source": "monsoon_india",
+      "claim": "The southwest monsoon first arrives in Rajasthan.",
+      "label": "Contradicted",
+      "batch": 5
+    },
+    {
+      "source": "monsoon_india",
+      "claim": "The southwest monsoon covers the whole country by about 8 September.",
+      "label": "Contradicted",
+      "batch": 5
+    },
+    {
+      "source": "monsoon_india",
+      "claim": "The monsoon is driven by cooler land and a warmer Indian Ocean.",
+      "label": "Contradicted",
+      "batch": 5
+    },
+    {
+      "source": "monsoon_india",
+      "claim": "Monsoon forecasts are issued by the India Meteorological Department.",
+      "label": "Unsupported",
+      "batch": 5
+    },
+    {
+      "source": "monsoon_india",
+      "claim": "Monsoon rainfall is essential for rice cultivation.",
+      "label": "Unsupported",
+      "batch": 5
+    },
+    {
+      "source": "monsoon_india",
+      "claim": "Cyclones often form over the Bay of Bengal after the monsoon.",
+      "label": "Unsupported",
+      "batch": 5
+    },
+    {
+      "source": "blockchain_basics",
+      "claim": "Each block contains the hash of the previous block.",
+      "label": "Supported",
+      "batch": 5
+    },
+    {
+      "source": "blockchain_basics",
+      "claim": "Blockchains are maintained by many nodes instead of one central authority.",
+      "label": "Supported",
+      "batch": 5
+    },
+    {
+      "source": "blockchain_basics",
+      "claim": "Bitcoin adds new blocks through mining.",
+      "label": "Supported",
+      "batch": 5
+    },
+    {
+      "source": "blockchain_basics",
+      "claim": "A smart contract runs automatically when its conditions are met.",
+      "label": "Supported",
+      "batch": 5
+    },
+    {
+      "source": "blockchain_basics",
+      "claim": "Bitcoin was introduced in 2018.",
+      "label": "Contradicted",
+      "batch": 5
+    },
+    {
+      "source": "blockchain_basics",
+      "claim": "A blockchain is controlled by a single central authority.",
+      "label": "Contradicted",
+      "batch": 5
+    },
+    {
+      "source": "blockchain_basics",
+      "claim": "Changing one block makes it easy to alter later records without being noticed.",
+      "label": "Contradicted",
+      "batch": 5
+    },
+    {
+      "source": "blockchain_basics",
+      "claim": "Ethereum was the first blockchain to support smart contracts.",
+      "label": "Unsupported",
+      "batch": 5
+    },
+    {
+      "source": "blockchain_basics",
+      "claim": "Mining consumes a large amount of electricity.",
+      "label": "Unsupported",
+      "batch": 5
+    },
+    {
+      "source": "blockchain_basics",
+      "claim": "Blockchains are used for tracking supply chains.",
+      "label": "Unsupported",
+      "batch": 5
+    },
+    {
+      "source": "diabetes_basics",
+      "claim": "Type 1 diabetes occurs when the immune system destroys insulin-producing cells.",
+      "label": "Supported",
+      "batch": 5
+    },
+    {
+      "source": "diabetes_basics",
+      "claim": "Type 2 diabetes is more common than type 1.",
+      "label": "Supported",
+      "batch": 5
+    },
+    {
+      "source": "diabetes_basics",
+      "claim": "People with type 1 diabetes need to take insulin every day.",
+      "label": "Supported",
+      "batch": 5
+    },
+    {
+      "source": "diabetes_basics",
+      "claim": "The HbA1c test reflects average blood glucose over about three months.",
+      "label": "Supported",
+      "batch": 5
+    },
+    {
+      "source": "diabetes_basics",
+      "claim": "In type 2 diabetes, the immune system destroys the insulin-producing cells.",
+      "label": "Contradicted",
+      "batch": 5
+    },
+    {
+      "source": "diabetes_basics",
+      "claim": "The HbA1c test shows the blood glucose level at a single moment.",
+      "label": "Contradicted",
+      "batch": 5
+    },
+    {
+      "source": "diabetes_basics",
+      "claim": "Type 1 diabetes is more common than type 2.",
+      "label": "Contradicted",
+      "batch": 5
+    },
+    {
+      "source": "diabetes_basics",
+      "claim": "Metformin is the first medicine prescribed for type 2 diabetes.",
+      "label": "Unsupported",
+      "batch": 5
+    },
+    {
+      "source": "diabetes_basics",
+      "claim": "Gestational diabetes occurs during pregnancy.",
+      "label": "Unsupported",
+      "batch": 5
+    },
+    {
+      "source": "diabetes_basics",
+      "claim": "India has more than 70 million people with diabetes.",
+      "label": "Unsupported",
+      "batch": 5
+    },
+    {
+      "source": "airline_baggage",
+      "claim": "Passengers can bring one cabin bag and one personal item on domestic flights.",
+      "label": "Supported",
+      "batch": 5
+    },
+    {
+      "source": "airline_baggage",
+      "claim": "Power banks are not allowed in checked baggage.",
+      "label": "Supported",
+      "batch": 5
+    },
+    {
+      "source": "airline_baggage",
+      "claim": "Prepaying excess baggage online is cheaper than paying at the airport.",
+      "label": "Supported",
+      "batch": 5
+    },
+    {
+      "source": "airline_baggage",
+      "claim": "The cabin bag limit is 15 kilograms.",
+      "label": "Contradicted",
+      "batch": 5
+    },
+    {
+      "source": "airline_baggage",
+      "claim": "Excess baggage costs 350 rupees per kilogram when paid at the airport.",
+      "label": "Contradicted",
+      "batch": 5
+    },
+    {
+      "source": "airline_baggage",
+      "claim": "Power banks must be packed in checked baggage.",
+      "label": "Contradicted",
+      "batch": 5
+    },
+    {
+      "source": "airline_baggage",
+      "claim": "Economy passengers get a checked baggage allowance of 25 kilograms.",
+      "label": "Contradicted",
+      "batch": 5
+    },
+    {
+      "source": "airline_baggage",
+      "claim": "SkyBridge Airlines offers free meals on domestic flights.",
+      "label": "Unsupported",
+      "batch": 5
+    },
+    {
+      "source": "airline_baggage",
+      "claim": "Pets can travel in the cabin for an extra fee.",
+      "label": "Unsupported",
+      "batch": 5
+    },
+    {
+      "source": "airline_baggage",
+      "claim": "Lost baggage must be reported within 24 hours of landing.",
+      "label": "Unsupported",
+      "batch": 5
+    },
+    {
+      "source": "roman_empire",
+      "claim": "Augustus was the first Roman emperor.",
+      "label": "Supported",
+      "batch": 5
+    },
+    {
+      "source": "roman_empire",
+      "claim": "The Pax Romana was a period of relative peace lasting about 200 years.",
+      "label": "Supported",
+      "batch": 5
+    },
+    {
+      "source": "roman_empire",
+      "claim": "Greek remained the common language in the eastern part of the empire.",
+      "label": "Supported",
+      "batch": 5
+    },
+    {
+      "source": "roman_empire",
+      "claim": "Julius Caesar became the first Roman emperor in 27 BC.",
+      "label": "Contradicted",
+      "batch": 5
+    },
+    {
+      "source": "roman_empire",
+      "claim": "The western Roman Empire fell in 1453.",
+      "label": "Contradicted",
+      "batch": 5
+    },
+    {
+      "source": "roman_empire",
+      "claim": "Latin was the common language across the whole empire, including the east.",
+      "label": "Contradicted",
+      "batch": 5
+    },
+    {
+      "source": "roman_empire",
+      "claim": "The empire was permanently divided into two halves in 27 BC.",
+      "label": "Contradicted",
+      "batch": 5
+    },
+    {
+      "source": "roman_empire",
+      "claim": "Constantine moved the capital to Constantinople.",
+      "label": "Unsupported",
+      "batch": 5
+    },
+    {
+      "source": "roman_empire",
+      "claim": "Roman concrete was able to set underwater.",
+      "label": "Unsupported",
+      "batch": 5
+    },
+    {
+      "source": "roman_empire",
+      "claim": "The Colosseum could hold around 50,000 spectators.",
+      "label": "Unsupported",
+      "batch": 5
+    },
+    {
+      "source": "solar_panels",
+      "claim": "Solar cells are usually made of silicon.",
+      "label": "Supported",
+      "batch": 5
+    },
+    {
+      "source": "solar_panels",
+      "claim": "An inverter changes DC electricity into AC.",
+      "label": "Supported",
+      "batch": 5
+    },
+    {
+      "source": "solar_panels",
+      "claim": "Panels may produce less electricity on very hot days.",
+      "label": "Supported",
+      "batch": 5
+    },
+    {
+      "source": "solar_panels",
+      "claim": "Typical residential panels convert about 50 percent of sunlight into electricity.",
+      "label": "Contradicted",
+      "batch": 5
+    },
+    {
+      "source": "solar_panels",
+      "claim": "The inverter converts AC electricity into DC.",
+      "label": "Contradicted",
+      "batch": 5
+    },
+    {
+      "source": "solar_panels",
+      "claim": "Panel output rises as the temperature rises.",
+      "label": "Contradicted",
+      "batch": 5
+    },
+    {
+      "source": "solar_panels",
+      "claim": "Manufacturers guarantee at least 80 percent output after 5 years.",
+      "label": "Contradicted",
+      "batch": 5
+    },
+    {
+      "source": "solar_panels",
+      "claim": "Solar panels need cleaning at least once a month.",
+      "label": "Unsupported",
+      "batch": 5
+    },
+    {
+      "source": "solar_panels",
+      "claim": "Battery storage lets households use solar power at night.",
+      "label": "Unsupported",
+      "batch": 5
+    },
+    {
+      "source": "solar_panels",
+      "claim": "The cost of solar panels has fallen over the last decade.",
+      "label": "Unsupported",
+      "batch": 5
+    },
+    {
+      "source": "restaurant_faq",
+      "claim": "Reservations can be made by phone or on the website.",
+      "label": "Supported",
+      "batch": 5
+    },
+    {
+      "source": "restaurant_faq",
+      "claim": "Dishes containing nuts carry a special label on the menu.",
+      "label": "Supported",
+      "batch": 5
+    },
+    {
+      "source": "restaurant_faq",
+      "claim": "Delivery is free on orders above 600 rupees.",
+      "label": "Supported",
+      "batch": 5
+    },
+    {
+      "source": "restaurant_faq",
+      "claim": "The restaurant is closed on Mondays.",
+      "label": "Contradicted",
+      "batch": 5
+    },
+    {
+      "source": "restaurant_faq",
+      "claim": "Groups of 8 or more must pay a deposit of 500 rupees per person.",
+      "label": "Contradicted",
+      "batch": 5
+    },
+    {
+      "source": "restaurant_faq",
+      "claim": "Home delivery is available within 15 kilometres.",
+      "label": "Contradicted",
+      "batch": 5
+    },
+    {
+      "source": "restaurant_faq",
+      "claim": "Tables are held for 30 minutes after the reservation time.",
+      "label": "Contradicted",
+      "batch": 5
+    },
+    {
+      "source": "restaurant_faq",
+      "claim": "The restaurant has a parking area.",
+      "label": "Unsupported",
+      "batch": 5
+    },
+    {
+      "source": "restaurant_faq",
+      "claim": "Gluten-free options are available.",
+      "label": "Unsupported",
+      "batch": 5
+    },
+    {
+      "source": "restaurant_faq",
+      "claim": "Live music is played on Saturdays.",
+      "label": "Unsupported",
+      "batch": 5
+    },
+    {
+      "source": "rag_intro",
+      "claim": "The retrieved passages are added to the prompt, and the model answers using them as context.",
+      "label": "Supported",
+      "batch": 5
+    },
+    {
+      "source": "rag_intro",
+      "claim": "RAG reduces hallucinations but does not remove them completely.",
+      "label": "Supported",
+      "batch": 5
+    },
+    {
+      "source": "rag_intro",
+      "claim": "Documents are split into chunks and turned into embeddings.",
+      "label": "Supported",
+      "batch": 5
+    },
+    {
+      "source": "rag_intro",
+      "claim": "RAG completely eliminates hallucinations.",
+      "label": "Contradicted",
+      "batch": 5
+    },
+    {
+      "source": "rag_intro",
+      "claim": "The retriever selects chunks whose embeddings are farthest from the question's embedding.",
+      "label": "Contradicted",
+      "batch": 5
+    },
+    {
+      "source": "rag_intro",
+      "claim": "The language model is trained from scratch on the retrieved passages for every question.",
+      "label": "Contradicted",
+      "batch": 5
+    },
+    {
+      "source": "rag_intro",
+      "claim": "The quality of a RAG system depends only on the generation step.",
+      "label": "Contradicted",
+      "batch": 5
+    },
+    {
+      "source": "rag_intro",
+      "claim": "FAISS is a popular library for vector search.",
+      "label": "Unsupported",
+      "batch": 5
+    },
+    {
+      "source": "rag_intro",
+      "claim": "RAG systems always need a GPU.",
+      "label": "Unsupported",
+      "batch": 5
+    },
+    {
+      "source": "rag_intro",
+      "claim": "Chunks are typically around 500 tokens long.",
+      "label": "Unsupported",
+      "batch": 5
+    }
+  ]
+}

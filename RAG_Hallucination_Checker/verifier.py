@@ -1,13 +1,13 @@
-"""Step 3 of the pipeline: judge each claim against its evidence with an NLI model.
-
+#Step 3 of the pipeline: judge each claim against its evidence with an NLI model.
+"""
 NLI = Natural Language Inference. For a (premise, hypothesis) pair the model gives
 probabilities for: entailment (premise supports it), contradiction, neutral (unrelated).
 Here premise = a source sentence, hypothesis = the claim.
 
 Changes vs the first version:
-  * only the TOP_SENTENCES source sentences most similar to the claim are tested, so a
-    sentence about something else cannot trigger a false "contradiction";
-  * the NLI model is selectable: set env NLI_MODEL to "small" or "base" (or any HF model id).
+  1.Only the TOP_SENTENCES source sentences most similar to the claim are tested, so a
+    sentence about something else cannot trigger a false "contradiction".
+  2.The NLI model is selectable: set env NLI_MODEL to "small" or "base" (or any HF model id).
 """
 import os
 from dataclasses import dataclass
@@ -84,14 +84,14 @@ def _top_sentences(claim: str, passages: list, n: int) -> list[str]:
 
 
 def _pick(results, key):
-    """Strongest score for `key`, but prefer the shortest text that is almost as strong."""
+    #Strongest score for 'key', but prefer the shortest text that is almost as strong.
     best = max(r[1][key] for r in results)
     near = [r for r in results if r[1][key] >= best - 0.05]
     return min(near, key=lambda r: len(r[0]))
 
 
 def verify_claim(claim: str, passages: list, top_score: float | None = None) -> Verdict:
-    """`passages`: Passage objects from retriever.py. `top_score`: best retrieval similarity."""
+    #'passages': Passage objects from retriever.py. 'top_score': best retrieval similarity.
     candidates = _top_sentences(claim, passages, TOP_SENTENCES)
     results = [(c, nli_scores(c, claim)) for c in candidates]
 

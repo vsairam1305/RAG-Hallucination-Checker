@@ -45,7 +45,7 @@ class ClaimResult:
 
 
 def build_retriever(sources) -> EvidenceRetriever:
-    """`sources` is a plain string, or a dict of {file_name: text}."""
+    #sources is a plain string, or a dict of text.
     if isinstance(sources, str):
         sources = {"source": sources}
     passages = []

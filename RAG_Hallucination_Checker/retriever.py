@@ -1,4 +1,5 @@
-"""Step 2 of the pipeline: chunk sources, embed them, retrieve evidence per claim."""
+#Step 2 of the pipeline: chunk sources, embed them, retrieve evidence per claim.
+
 import re
 from dataclasses import dataclass
 

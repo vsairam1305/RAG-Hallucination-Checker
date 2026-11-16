@@ -1,5 +1,5 @@
-"""Pure helpers for the Streamlit report: highlighting, evidence location, CSV export.
-No Streamlit import here, so everything can be tested on its own."""
+#helpers for the Streamlit report: highlighting, evidence location, CSV export.
+
 import csv
 import html
 import io
@@ -18,9 +18,9 @@ def normalize(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-# ---------------------------------------------------------------- answer side
+#answer side
 def split_answer(answer: str, splitter) -> list[dict]:
-    """Sentences of the answer, remembering line breaks: [{"text": ..., "br": n_line_breaks_after}]."""
+    #Sentences of the answer, remembering line breaks: [{"text": ..., "br": n_line_breaks_after}].
     items = []
     for line in answer.splitlines():
         line = line.strip()
@@ -35,8 +35,8 @@ def split_answer(answer: str, splitter) -> list[dict]:
 
 
 def align_claims(sentences: list[str], claims: list[str], encode):
-    """Index of the answer sentence each claim most likely came from.
-    `encode` turns a list of texts into unit-length vectors (the embedding model's encode)."""
+    #Index of the answer sentence each claim most likely came from.
+    #'encode' turns a list of texts into unit-length vectors (the embedding model's encode).
     if not sentences or not claims:
         return None
     vecs = encode(list(claims) + list(sentences))
@@ -81,7 +81,7 @@ def answer_html(items: list[dict], align: list[int], results) -> str:
     return '<div style="line-height:2">' + "".join(out) + "</div>"
 
 
-# ---------------------------------------------------------------- source side
+#source side
 def locate(evidence: str, norm_sources: dict):
     """(document name, start, end) of the evidence text inside the normalized sources, or None."""
     ev = normalize(evidence)
@@ -95,7 +95,7 @@ def locate(evidence: str, norm_sources: dict):
 
 
 def sentence_numbers(text: str, start: int, end: int, splitter) -> tuple[int, int]:
-    """1-based first and last sentence number of text[start:end] within the document."""
+    #1-based first and last sentence number of text[start:end] within the document.
     before = len(splitter(text[:start])) if text[:start].strip() else 0
     inside = max(1, len(splitter(text[start:end])))
     return before + 1, before + inside
@@ -113,7 +113,7 @@ def context_html(text: str, start: int, end: int, label: str, dashed: bool, titl
 
 
 def source_html(text: str, marks: list[dict]) -> str:
-    """Whole source text with every evidence span highlighted. marks: start, end, label, cid, dashed, claim."""
+    #Whole source text with every evidence span highlighted. marks: start, end, label, cid, dashed, claim.
     merged = []
     for m in sorted(marks, key=lambda m: (m["start"], m["end"])):
         if merged and m["start"] <= merged[-1]["end"]:
@@ -135,7 +135,7 @@ def source_html(text: str, marks: list[dict]) -> str:
             'border:1px solid rgba(128,128,128,0.35);border-radius:6px">' + "".join(out) + "</div>")
 
 
-# ---------------------------------------------------------------- export
+#export
 def results_to_csv(results, items=None, align=None, locs=None) -> bytes:
     buf = io.StringIO()
     w = csv.writer(buf)

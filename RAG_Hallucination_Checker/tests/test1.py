@@ -1,4 +1,4 @@
-"""test 1 check: run `python day1_test.py` and confirm claims print correctly."""
+"""test 1 : confirm claims print correctly."""
 import sys
 from pathlib import Path
 

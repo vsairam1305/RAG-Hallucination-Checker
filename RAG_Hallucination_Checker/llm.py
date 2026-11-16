@@ -1,6 +1,6 @@
 """Unified LLM wrapper with automatic model fail-over.
 
-Providers: LLM_PROVIDER is tried first (default: gemini), the other one is the backup.
+Providers: LLM_PROVIDER is tried first (default: groq), the other one is the backup.
 
 Groq: the models in GROQ_MODELS are tried in order. When a model hits its rate / token limit it
 is put on cool-down (for as long as Groq says) and the next model answers. Later calls skip
@@ -9,7 +9,7 @@ exhausted. If EVERY model is limited, ask_llm waits for the shortest cool-down (
 LLM_MAX_WAIT seconds) and retries, instead of crashing the whole run.
 
 .env settings (all optional):
-    GROQ_MODELS=openai/gpt-oss-120b,openai/gpt-oss-20b,qwen/qwen3.8-27b,openai/gpt-oss-safeguard-20b
+    GROQ_MODELS=openai/gpt-oss-120b,openai/gpt-oss-20b,qwen/qwen3.8-27b
     GEMINI_MODEL=gemini-3.8-flash
     LLM_PROVIDER=groq          # which provider to try first
     LLM_TIMEOUT=30             # seconds per request
@@ -30,10 +30,8 @@ GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
 DEFAULT_GROQ_MODELS = [
     "openai/gpt-oss-120b",
     "openai/gpt-oss-20b",
-    "qwen/qwen3.8-27b",
-    "openai/gpt-oss-safeguard-20b",
+    "qwen/qwen3.8-27b"
 ]
-
 
 def _groq_models() -> list[str]:
     raw = os.getenv("GROQ_MODELS", "")
@@ -49,14 +47,14 @@ MAX_ROUNDS = int(os.getenv("LLM_MAX_ROUNDS", "3"))
 
 
 class RateLimited(Exception):
-    """Every model of a provider is cooling down. `wait` = seconds until the first one is back."""
+    #Every model of a provider is cooling down, 'wait'= seconds until the first one is back.
 
     def __init__(self, message: str, wait: float):
         super().__init__(message)
         self.wait = wait
 
 
-# ---------------------------------------------------------------- bookkeeping
+#bookkeeping
 _blocked_until: dict[str, float] = {}   # "groq/model" or "gemini" -> time when usable again
 _reason: dict[str, str] = {}            # why it is blocked: rate_limit | gone | transient
 _usage: Counter = Counter()             # how many answers each model gave
@@ -81,7 +79,7 @@ def _note_use(key: str) -> None:
 
 
 def usage_summary() -> dict:
-    """How many answers came from each model (so you can report which models were used)."""
+    #How many answers came from each model (so you can report which models were used).
     return dict(_usage)
 
 
@@ -92,7 +90,7 @@ def _fmt(seconds: float) -> str:
     return (f"{h}h" if h else "") + (f"{m}m" if m else "") + (f"{s}s" if s or not (h or m) else "")
 
 
-# ---------------------------------------------------------------- error handling
+#error handling
 def _status(err: Exception):
     return getattr(err, "status_code", None) or getattr(err, "code", None)
 
@@ -138,7 +136,7 @@ def _clean(text) -> str:
     return re.sub(r"<think>.*?</think>", "", text, flags=re.S | re.I).strip()
 
 
-# ---------------------------------------------------------------- providers
+#providers
 def _call_gemini(prompt: str, system: str) -> str:
     left = _remaining("gemini")
     if left > 0 and _reason.get("gemini") == "rate_limit":
@@ -220,7 +218,7 @@ def _call_groq(prompt: str, system: str) -> str:
     raise RuntimeError("no Groq model could answer (" + "; ".join(problems) + ")")
 
 
-# ---------------------------------------------------------------- public API
+#public API
 def ask_llm(prompt: str, system: str = "You are a helpful assistant.") -> str:
     order = ["gemini", "groq"]
     if os.getenv("LLM_PROVIDER", "gemini").lower() == "groq":

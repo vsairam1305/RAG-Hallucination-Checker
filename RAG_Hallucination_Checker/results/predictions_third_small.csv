@@ -1,0 +1,101 @@
+claim,truth,nli,hybrid,hybrid_safe,llm
+Quiet hours run from 10 PM to 6 AM every day.,Supported,Supported,Supported,Supported,Supported
+Guests can leave their vehicles in the guest parking area for up to a day.,Supported,Supported,Supported,Supported,Supported
+"A second parking slot costs 1,500 rupees a month.",Supported,Supported,Supported,Supported,Supported
+Dogs must be kept on a leash in the common areas.,Supported,Supported,Supported,Supported,Supported
+"Each flat gets one covered parking slot, and a second slot is free.",Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Maintenance charges are due on the 15th of each month.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Renovation work is allowed on weekends from 9 AM to 5 PM.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+The complex has a swimming pool.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Residents must register their pets with the association.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Smoking is banned in the clubhouse.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+The Aurora X14 weighs 1.4 kilograms.,Supported,Contradicted,Contradicted,Supported,Supported
+The RAM in the Aurora X14 cannot be upgraded.,Supported,Unsupported,Supported,Supported,Supported
+The laptop has a headphone jack.,Supported,Unsupported,Unsupported,Unsupported,Unsupported
+The warranty can be extended to three years for an extra charge.,Supported,Supported,Supported,Supported,Supported
+The Aurora X14 has a 120 Hz display.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+The laptop has a built-in SD card reader.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+The battery provides up to 20 hours of video playback.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+The laptop has a backlit keyboard.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+The Aurora X14 includes a dedicated graphics card.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+The laptop comes with Windows pre-installed.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+The southwest monsoon usually reaches Kerala around 1 June.,Supported,Unsupported,Supported,Supported,Supported
+The Western Ghats cause heavy rain on their windward side.,Supported,Supported,Supported,Supported,Supported
+Tamil Nadu gets rain from the northeast monsoon between October and December.,Supported,Supported,Supported,Supported,Supported
+Most of India's annual rainfall comes from the southwest monsoon.,Supported,Supported,Supported,Supported,Supported
+The southwest monsoon first arrives in Rajasthan.,Contradicted,Unsupported,Contradicted,Contradicted,Contradicted
+The southwest monsoon covers the whole country by about 8 September.,Contradicted,Unsupported,Contradicted,Contradicted,Contradicted
+The monsoon is driven by cooler land and a warmer Indian Ocean.,Contradicted,Unsupported,Contradicted,Contradicted,Contradicted
+Monsoon forecasts are issued by the India Meteorological Department.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Monsoon rainfall is essential for rice cultivation.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Cyclones often form over the Bay of Bengal after the monsoon.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Each block contains the hash of the previous block.,Supported,Supported,Supported,Supported,Supported
+Blockchains are maintained by many nodes instead of one central authority.,Supported,Supported,Supported,Supported,Supported
+Bitcoin adds new blocks through mining.,Supported,Supported,Supported,Supported,Supported
+A smart contract runs automatically when its conditions are met.,Supported,Supported,Supported,Supported,Supported
+Bitcoin was introduced in 2018.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+A blockchain is controlled by a single central authority.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Changing one block makes it easy to alter later records without being noticed.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Ethereum was the first blockchain to support smart contracts.,Unsupported,Contradicted,Contradicted,Unsupported,Unsupported
+Mining consumes a large amount of electricity.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Blockchains are used for tracking supply chains.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Type 1 diabetes occurs when the immune system destroys insulin-producing cells.,Supported,Supported,Supported,Supported,Supported
+Type 2 diabetes is more common than type 1.,Supported,Unsupported,Supported,Supported,Supported
+People with type 1 diabetes need to take insulin every day.,Supported,Supported,Supported,Supported,Supported
+The HbA1c test reflects average blood glucose over about three months.,Supported,Supported,Supported,Supported,Supported
+"In type 2 diabetes, the immune system destroys the insulin-producing cells.",Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+The HbA1c test shows the blood glucose level at a single moment.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Type 1 diabetes is more common than type 2.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Metformin is the first medicine prescribed for type 2 diabetes.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Gestational diabetes occurs during pregnancy.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+India has more than 70 million people with diabetes.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Passengers can bring one cabin bag and one personal item on domestic flights.,Supported,Supported,Supported,Supported,Supported
+Power banks are not allowed in checked baggage.,Supported,Supported,Supported,Supported,Supported
+Prepaying excess baggage online is cheaper than paying at the airport.,Supported,Unsupported,Supported,Supported,Supported
+The cabin bag limit is 15 kilograms.,Contradicted,Supported,Supported,Contradicted,Contradicted
+Excess baggage costs 350 rupees per kilogram when paid at the airport.,Contradicted,Unsupported,Contradicted,Contradicted,Contradicted
+Power banks must be packed in checked baggage.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Economy passengers get a checked baggage allowance of 25 kilograms.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+SkyBridge Airlines offers free meals on domestic flights.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Pets can travel in the cabin for an extra fee.,Unsupported,Contradicted,Contradicted,Unsupported,Unsupported
+Lost baggage must be reported within 24 hours of landing.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Augustus was the first Roman emperor.,Supported,Supported,Supported,Supported,Supported
+The Pax Romana was a period of relative peace lasting about 200 years.,Supported,Supported,Supported,Supported,Supported
+Greek remained the common language in the eastern part of the empire.,Supported,Supported,Supported,Supported,Supported
+Julius Caesar became the first Roman emperor in 27 BC.,Contradicted,Supported,Supported,Contradicted,Contradicted
+The western Roman Empire fell in 1453.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+"Latin was the common language across the whole empire, including the east.",Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+The empire was permanently divided into two halves in 27 BC.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Constantine moved the capital to Constantinople.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Roman concrete was able to set underwater.,Unsupported,Contradicted,Contradicted,Unsupported,Unsupported
+"The Colosseum could hold around 50,000 spectators.",Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Solar cells are usually made of silicon.,Supported,Supported,Supported,Supported,Supported
+An inverter changes DC electricity into AC.,Supported,Supported,Supported,Supported,Supported
+Panels may produce less electricity on very hot days.,Supported,Supported,Supported,Supported,Supported
+Typical residential panels convert about 50 percent of sunlight into electricity.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+The inverter converts AC electricity into DC.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Panel output rises as the temperature rises.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Manufacturers guarantee at least 80 percent output after 5 years.,Contradicted,Contradicted,Contradicted,Unsupported,Contradicted
+Solar panels need cleaning at least once a month.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Battery storage lets households use solar power at night.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+The cost of solar panels has fallen over the last decade.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Reservations can be made by phone or on the website.,Supported,Supported,Supported,Supported,Supported
+Dishes containing nuts carry a special label on the menu.,Supported,Supported,Supported,Supported,Supported
+Delivery is free on orders above 600 rupees.,Supported,Supported,Supported,Supported,Supported
+The restaurant is closed on Mondays.,Contradicted,Unsupported,Contradicted,Contradicted,Contradicted
+Groups of 8 or more must pay a deposit of 500 rupees per person.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Home delivery is available within 15 kilometres.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+Tables are held for 30 minutes after the reservation time.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+The restaurant has a parking area.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Gluten-free options are available.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+Live music is played on Saturdays.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+"The retrieved passages are added to the prompt, and the model answers using them as context.",Supported,Supported,Supported,Supported,Supported
+RAG reduces hallucinations but does not remove them completely.,Supported,Supported,Supported,Supported,Supported
+Documents are split into chunks and turned into embeddings.,Supported,Supported,Supported,Supported,Supported
+RAG completely eliminates hallucinations.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+The retriever selects chunks whose embeddings are farthest from the question's embedding.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+The language model is trained from scratch on the retrieved passages for every question.,Contradicted,Unsupported,Contradicted,Contradicted,Contradicted
+The quality of a RAG system depends only on the generation step.,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+FAISS is a popular library for vector search.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported
+RAG systems always need a GPU.,Unsupported,Contradicted,Contradicted,Unsupported,Unsupported
+Chunks are typically around 500 tokens long.,Unsupported,Unsupported,Unsupported,Unsupported,Unsupported

@@ -1,4 +1,4 @@
-"""test 3 check: run `python day3_test.py` (no API key needed)."""
+"""test 3 check: Verifier."""
 import sys
 from pathlib import Path
 
@@ -16,11 +16,11 @@ SOURCE = (
 )
 
 CLAIMS = [
-    "The Eiffel Tower is located in Paris.",                 # expect Supported
-    "The Eiffel Tower was completed in 1889.",               # expect Supported
-    "The Eiffel Tower was completed in 1925.",               # expect Contradicted
-    "The Eiffel Tower is made of stone.",                    # expect Contradicted or Unsupported
-    "The Eiffel Tower receives 7 million visitors a year.",  # expect Unsupported
+    "The Eiffel Tower is located in Paris.",                 
+    "The Eiffel Tower was completed in 1889.",               
+    "The Eiffel Tower was completed in 1925.",               
+    "The Eiffel Tower is made of stone.",                    
+    "The Eiffel Tower receives 7 million visitors a year.",  
 ]
 
 if __name__ == "__main__":

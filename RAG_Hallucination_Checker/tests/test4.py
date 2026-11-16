@@ -1,4 +1,4 @@
-"""test 4 check: run `python day4_test.py` (uses your LLM keys)."""
+"""test 4 check: hybrid ."""
 import sys
 from pathlib import Path
 
@@ -14,7 +14,6 @@ SOURCE = (
     "The Statue of Liberty was dedicated in New York in 1886."
 )
 
-# Deliberately includes 2 wrong statements (1925, stone) and 1 not in the source (visitors)
 ANSWER = (
     "The Eiffel Tower is in Paris and was completed in 1925. "
     "It is made of stone and stands about 330 metres tall. "

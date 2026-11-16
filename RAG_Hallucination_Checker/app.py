@@ -23,14 +23,12 @@ SAMPLE_ANSWER = (
     "It receives around 7 million visitors every year."
 )
 
-# Only modes that were evaluated on our test sets are offered here.
 MODES = {
     "hybrid_safe": "Hybrid-safe (recommended)",
     "hybrid": "Hybrid (fewest API calls)",
     "nli": "NLI only (offline, no API calls)",
     "llm": "LLM only",
 }
-
 
 def read_upload(f) -> str:
     if f.name.lower().endswith(".pdf"):
@@ -79,7 +77,7 @@ def show_report(rep):
         caption += " · answered by " + ", ".join(f"{m} ×{n}" for m, n in rep["models"].items())
     st.caption(caption)
 
-    # ---- 1. the original answer, highlighted
+    #1. the original answer, highlighted
     st.subheader("Your answer, checked")
     if align and items:
         st.markdown(answer_html(items, align, results), unsafe_allow_html=True)
@@ -91,7 +89,7 @@ def show_report(rep):
         st.write(rep["answer"])
         st.caption("Sentence highlighting was not available for this answer.")
 
-    # ---- 2. claim by claim, with traceability to the source
+    #2. claim by claim, with traceability to the source
     st.subheader("Claim-by-claim verdicts")
     for i, r in enumerate(results):
         loc = locs[i]
@@ -117,7 +115,7 @@ def show_report(rep):
             if r.reason:
                 st.markdown(f"**Reason:** {r.reason}")
 
-    # ---- 3. the sources, with all evidence highlighted
+    #3. the sources, with all evidence highlighted
     with st.expander("Source documents with evidence highlighted"):
         st.caption("🟢 supporting and 🔴 conflicting evidence. A solid underline is the sentence the NLI model used; "
                    "a dashed underline is the closest passage that was shown to the LLM judge. "

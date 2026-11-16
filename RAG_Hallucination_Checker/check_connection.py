@@ -1,4 +1,4 @@
-"""Run: python check_connection.py  -> tells you which services your network can reach."""
+#tells you which services your network can reach.
 import os, socket
 from dotenv import load_dotenv
 load_dotenv()
