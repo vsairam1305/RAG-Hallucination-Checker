@@ -1,364 +1,498 @@
 # RAG Hallucination Checker
 
-A claim-level verification framework for checking whether an
-AI-generated answer is supported by user-provided source documents. The
-application combines semantic evidence retrieval, Natural Language
-Inference (NLI), and strict evidence-only LLM judging to identify
-supported, unsupported, and contradicted claims.
+### A Claim-Level Verification Framework for Detecting Hallucinations in Retrieval-Augmented Generation (RAG) Systems
+
+\<p align="center">
+&#x20; \<b>Verify AI-generated answers against reference evidence using NLI, LLM-based judging, and hybrid verification.\</b>
+\</p>
+
+---
 
 ## Overview
 
-Retrieval-Augmented Generation (RAG) systems provide language models
-with external information, but generated answers can still contain
-claims that are unsupported by the retrieved material or directly
-contradict it.
+Retrieval-Augmented Generation (RAG) improves the factual reliability of Large Language Models (LLMs) by providing external knowledge during response generation. However, even RAG-based systems can produce hallucinations, including unsupported statements, fabricated information, and claims that contradict the supplied source documents.
 
-**RAG Hallucination Checker** analyzes an AI-generated answer one claim
-at a time. It extracts atomic factual claims, retrieves relevant
-passages from the supplied source material, and evaluates each claim
-using configurable verification modes.
+**RAG Hallucination Checker** is a claim-level verification framework designed to identify and analyze such hallucinations in AI-generated responses.
 
-The project provides:
+Instead of evaluating an entire response as a single unit, the system extracts individual factual claims, retrieves relevant evidence from reference documents, and evaluates each claim using Natural Language Inference (NLI), LLM-based judgment, or hybrid verification strategies.
 
--   A Streamlit interface for submitting an AI-generated answer and its
-    source material.
--   PDF and TXT source ingestion, as well as pasted source text.
--   Atomic factual claim extraction using an LLM.
--   Semantic passage retrieval using Sentence Transformers and FAISS.
--   NLI verification using DeBERTa-v3-MNLI.
--   Strict evidence-only LLM judging.
--   Four live verification modes: `nli`, `llm`, `hybrid`, and
-    `hybrid_safe`.
--   LLM provider routing with model failover, cooldown handling, and
-    Gemini fallback.
--   Per-claim results with labels, confidence, evidence, decision
-    method, reason, and retrieval score.
--   An offline evaluation workflow for comparing verification modes on
-    labelled JSON test sets.
+The framework provides multiple verification modes, risk-aware decision logic, model fallback handling, and an offline evaluation pipeline for comparing different verification strategies.
 
-## Architecture
+## Key Features
 
-The application is organized into six stages, followed by a separate
-offline evaluation lane.
+- **Atomic Claim Extraction:** Breaks AI-generated answers into standalone factual claims and resolves pronouns where possible.
+- **PDF and TXT Support:** Accepts reference documents through file uploads or pasted text.
+- **Semantic Evidence Retrieval:** Uses Sentence Transformers and FAISS to retrieve relevant passages for each claim.
+- **NLI-Based Verification:** Uses DeBERTa-v3-MNLI to identify entailment, contradiction, and neutral relationships.
+- **LLM-Based Verification:** Uses a strict evidence-only LLM judge to evaluate claims against retrieved passages.
+- **Hybrid Verification:** Combines NLI and LLM-based verification.
+- **Risk Detection:** Identifies potentially sensitive factual details, including numbers, named entities, quantifiers, and absolute statements.
+- **Multiple Verification Modes:** Supports NLI, LLM, Hybrid, and Hybrid-Safe modes.
+- **LLM Provider Failover:** Supports Groq model failover and Gemini fallback.
+- **Claim-Level Results:** Displays individual verdicts, confidence, evidence, reasoning, and retrieval scores.
+- **Offline Evaluation:** Compares verification strategies using labelled JSON test datasets and evaluation metrics.
 
-``` mermaid
-flowchart LR
-    A["1. Streamlit UI<br/>app.py<br/>Answer + source documents + mode"] -->
-    B["2. Input Processing<br/>claim_extractor.py<br/>Atomic claims + PDF/TXT chunks"]
-    B --> C["3. Retrieval<br/>retriever.py<br/>Sentence Transformers + FAISS<br/>Top-k evidence per claim"]
-    C --> D["4. Verification<br/>pipeline.py"]
-    D --> E["5. LLM Provider Router<br/>llm.py<br/>Groq + Gemini fallback"]
-    E --> F["6. Result Aggregation<br/>Per-claim verdicts<br/>Supported / Unsupported / Contradicted"]
+---
 
-    D --- G["NLI verifier<br/>verifier.py<br/>DeBERTa-v3-MNLI"]
-    D --- H["LLM judge<br/>llm_judge.py<br/>Strict evidence-only assessment"]
-    D --- I["Risk detection<br/>risk.py<br/>Numbers, entities, quantifiers, absolutes"]
+## System Architecture
 
-    J["Offline evaluation<br/>evaluate.py + labelled JSON test sets"] -.-> D
-    J --> K["Precision, Recall, F1<br/>CSV predictions + Markdown summaries"]
+The system consists of six major stages in the live verification workflow, along with a separate offline evaluation pipeline.
+
+
+
+### 1. User Interface and Input (app.py)
+
+The application provides a Streamlit-based interface through which users can:
+
+- Paste an AI-generated answer.
+- Upload PDF or TXT reference documents.
+- Paste reference text directly.
+- Select a verification mode.
+- Configure the number of evidence passages to retrieve (default: 3).
+- Start verification using the **Check Answer** option.
+
+The results dashboard displays:
+
+- Total number of claims.
+- Supported, unsupported, and contradicted claims.
+- Hallucination rate.
+- Number of claims escalated to LLM verification.
+- Expandable claim cards containing evidence, decision method, and reasoning.
+
+The interface displays extracted claim cards rather than highlighting claims directly inside the original answer.
+
+### 2. Input Processing
+
+**Claim Extraction (claim_extractor.py)**
+
+The generated answer is processed using an LLM to extract atomic, standalone factual claims.
+
+The extraction process includes:
+
+- Breaking complex sentences into individual factual claims.
+- Resolving pronouns where possible.
+- Producing a structured JSON list of claims.
+
+**Source Document Processing**
+
+Reference documents are processed through the following steps:
+
+1. Extract text from PDF and TXT documents.
+2. Divide extracted text into smaller passages using `chunk_text()`.
+3. Preserve source metadata associated with the passage chunks.
+
+PDF text extraction uses PyPDF.
+
+### 3. Semantic Evidence Retrieval (retriever.py)
+
+The retrieval component identifies relevant source passages for every extracted claim.
+
+**Processing workflow:**
+
+1. Load the source passage chunks.
+2. Generate semantic embeddings using Sentence Transformers.
+3. Store the embeddings in a FAISS similarity index.
+4. Retrieve the Top-K most relevant passages for each claim.
+5. Return evidence passages along with similarity scores and source metadata.
+
+The default retrieval value is:
+
+`Top-K = 3`
+
+This allows each factual claim to be evaluated against its most relevant available reference passages.
+
+### 4. Verification Pipeline (pipeline.py)
+
+The verification pipeline coordinates the different verification components.
+
+**A. NLI Verifier (verifier.py)**
+
+The NLI verifier uses the following model:
+
+`MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli`
+
+It is implemented using Hugging Face Transformers and PyTorch.
+
+The verifier evaluates the relationship between a source passage (premise) and a generated claim (hypothesis).
+
+It produces three possible classifications:
+
+| NLI Classification | Meaning                                                            |
+| ------------------ | ------------------------------------------------------------------ |
+| Entailment         | The evidence supports the claim.                                   |
+| Contradiction      | The evidence conflicts with the claim.                             |
+| Neutral            | The evidence does not provide sufficient support or contradiction. |
+
+The NLI output also includes a confidence score used by the verification decision logic.
+
+**B. LLM Judge (llm_judge.py)**
+
+The LLM Judge performs strict evidence-only verification.
+
+It evaluates the generated claim against the retrieved reference passages and checks important factual details, including:
+
+- Entity names.
+- Roles and relationships.
+- Locations and places.
+- Dates and numbers.
+- Units and measurements.
+- Quantifiers and absolute statements.
+
+The judge returns a structured JSON result containing a classification and explanation.
+
+Its purpose is to prevent the model from accepting claims based on external knowledge or assumptions that are not supported by the supplied evidence.
+
+**C. Risk Detection (risk.py)**
+
+The risk detection component identifies claims containing potentially sensitive factual details.
+
+The detection logic focuses on:
+
+- Numbers.
+- Named entities.
+- Quantifiers.
+- Absolute statements.
+
+These details are particularly important because small factual changes can significantly affect the correctness of a claim.
+
+### 5. LLM Provider Router (llm.py)
+
+The framework uses a unified LLM provider wrapper to manage model requests.
+
+It supports:
+
+- Groq API.
+- Google Gemini API.
+
+**Groq Model Failover Order**
+
+The configured model failover order is:
+
+| Priority | Model                 |
+| -------- | --------------------- |
+| 1        | `openai/gpt-oss-120b` |
+| 2        | `openai/gpt-oss-20b`  |
+| 3        | `qwen/qwen3.8-27b`    |
+
+The provider wrapper includes:
+
+- Model failover handling.
+- Rate-limit cooldown mechanisms.
+- Skipping unavailable models.
+- Gemini fallback when Groq models are exhausted.
+
+API credentials are loaded from environment variables configured through the `.env` file.
+
+### 6. Result Aggregation
+
+The verification pipeline collects the result for every extracted claim.
+
+Each claim result includes:
+
+| Field            | Description                                           |
+| ---------------- | ----------------------------------------------------- |
+| Claim Text       | Extracted factual statement.                          |
+| Final Label      | Supported, Unsupported, or Contradicted.              |
+| Confidence       | Confidence associated with the verification decision. |
+| Evidence Passage | Retrieved source passage used for verification.       |
+| Decision Method  | NLI or LLM verification method.                       |
+| Reason           | Explanation for the assigned verdict.                 |
+| Retrieval Score  | Similarity score associated with retrieved evidence.  |
+
+The final results are returned to the Streamlit interface.
+
+### Final Verdicts
+
+| Verdict          | Description                                                       |
+| ---------------- | ----------------------------------------------------------------- |
+| **Supported**    | The available reference evidence supports the claim.              |
+| **Unsupported**  | The available evidence does not sufficiently establish the claim. |
+| **Contradicted** | The available evidence directly conflicts with the claim.         |
+
+**Important:** Unsupported and Contradicted are different outcomes. A claim can lack sufficient evidence without being directly disproved.
+
+---
+
+## Verification Modes
+
+The framework provides four modes for evaluating factual claims.
+
+| Mode          | Decision Strategy                                                                                                                                       |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `nli`         | Uses NLI verification. Uncertain NLI outcomes are conservatively classified as Unsupported.                                                             |
+| `llm`         | Sends every extracted claim to the evidence-only LLM judge.                                                                                             |
+| `hybrid`      | Runs NLI first and invokes the LLM judge when the NLI result is uncertain.                                                                              |
+| `hybrid_safe` | Accepts an NLI-supported result only when its confidence is at least 0.90; otherwise, it escalates to LLM verification. Risk detection is also applied. |
+
+### Why Hybrid Verification?
+
+NLI models and LLM judges have different strengths and limitations.
+
+- NLI provides a dedicated entailment and contradiction classification mechanism.
+- LLM judges can analyze detailed factual relationships using retrieved evidence.
+- Hybrid verification combines both approaches to reduce dependence on a single verification method.
+- Hybrid-Safe introduces a stricter confidence threshold before accepting NLI-supported claims.
+
+The objective is to improve the reliability of claim-level verification while reducing unnecessary LLM calls where possible.
+
+---
+
+## Offline Evaluation Framework
+
+The project includes a separate offline evaluation pipeline implemented in `evaluate.py`.
+
+This pipeline is independent of the normal live user request workflow.
+
+It compares different verification strategies using labelled JSON test datasets.
+
+### Evaluation Modes
+
+| Verification Mode | Description                                        |
+| ----------------- | -------------------------------------------------- |
+| NLI               | NLI-only verification.                             |
+| LLM               | LLM-only verification.                             |
+| Hybrid            | Combined NLI and LLM verification.                 |
+| Hybrid-Safe       | Confidence-based hybrid verification.              |
+| Hybrid-Safe V2    | An additional version of the Hybrid-Safe strategy. |
+
+### Evaluation Metrics
+
+| Metric    | Description                                                       |
+| --------- | ----------------------------------------------------------------- |
+| Precision | Measures how many predicted positive classifications are correct. |
+| Recall    | Measures how many actual positive classifications are identified. |
+| F1-Score  | Harmonic mean of precision and recall.                            |
+
+### Evaluation Workflow
+
+1. Load labelled JSON test datasets.
+2. Run the selected verification strategies.
+3. Compare predicted labels with ground-truth labels.
+4. Calculate Precision, Recall, and F1-Score.
+5. Save per-claim predictions to CSV files.
+6. Generate Markdown evaluation summaries.
+
+The evaluation outputs are organized in the `results/` directory.
+
+---
+
+## Technology Stack
+
+| Component                | Technology                              |
+| ------------------------ | --------------------------------------- |
+| Programming Language     | Python                                  |
+| User Interface           | Streamlit                               |
+| LLM Providers            | Groq API, Google Gemini API             |
+| LLM Models               | GPT-OSS 120B, GPT-OSS 20B, Qwen 3.8 27B |
+| NLI Model                | DeBERTa-v3-base-MNLI-FEVER-ANLI         |
+| Deep Learning Framework  | PyTorch                                 |
+| NLP Framework            | Hugging Face Transformers               |
+| Text Embeddings          | Sentence Transformers                   |
+| Vector Similarity Search | FAISS                                   |
+| PDF Text Extraction      | PyPDF                                   |
+| Configuration Management | Python dotenv / `.env`                  |
+| Evaluation               | Precision, Recall, F1-Score             |
+| Output Formats           | CSV, Markdown, JSON                     |
+
+---
+
+## Repository Structure
+
+```text
+RAG-Hallucination-Checker/
+│
+└── RAG_Hallucination_Checker/
+    │
+    ├── results/
+    │   └── Evaluation outputs and reports
+    │
+    ├── test_data/
+    │   └── Labelled JSON evaluation datasets
+    │
+    ├── tests/
+    │   └── Project test cases
+    │
+    ├── app.py
+    │   └── Streamlit application interface
+    │
+    ├── check_connection.py
+    │   └── LLM provider connectivity checks
+    │
+    ├── claim_extractor.py
+    │   └── Atomic factual claim extraction
+    │
+    ├── evaluate.py
+    │   └── Offline evaluation and metric calculation
+    │
+    ├── llm.py
+    │   └── LLM provider routing and fallback
+    │
+    ├── llm_judge.py
+    │   └── Evidence-only LLM verification
+    │
+    ├── pipeline.py
+    │   └── Verification orchestration and decision logic
+    │
+    ├── retriever.py
+    │   └── Embeddings and FAISS-based retrieval
+    │
+    ├── utils.py
+    │   └── Shared utility functions
+    │
+    ├── verifier.py
+    │   └── NLI-based verification
+    │
+    ├── requirements.txt
+    │   └── Python dependencies
+    │
+    ├── .env
+    │   └── Local API configuration
+    │
+    ├── .gitignore
+    │
+    └── Readme.md
 ```
 
-### Runtime workflow
+The architecture diagram also identifies `risk.py` as the risk detection module. Add it to the repository tree if that file is present in your current working version.
 
-1.  **User input (`app.py`)**\
-    The user pastes an AI-generated answer, supplies reference material
-    by uploading PDF/TXT files or pasting text, selects a verification
-    mode, and chooses the retrieval `top-k` value (default: 3).
+---
 
-2.  **Claim and source processing (`claim_extractor.py`)**\
-    The answer is processed into atomic, standalone factual claims.
-    Pronouns are resolved where possible. Uploaded PDF/TXT material is
-    text-extracted, split into passage chunks, and retained with source
-    metadata.
-
-3.  **Evidence retrieval (`retriever.py`)**\
-    Sentence Transformers generates embeddings for the source passages.
-    FAISS indexes the embeddings and retrieves the top-k most relevant
-    passages for each claim, along with similarity scores and source
-    metadata.
-
-4.  **Claim verification (`pipeline.py`)**\
-    The verification pipeline coordinates the NLI verifier, LLM judge,
-    and risk detection logic:
-
-    -   `verifier.py` uses the Hugging Face/PyTorch DeBERTa-v3-MNLI
-        model to assess entailment, contradiction, or neutral
-        relationships between a source passage and a claim.
-    -   `llm_judge.py` applies a strict evidence-only assessment,
-        checking details such as entities, roles, places, dates,
-        numbers, units, and quantifiers.
-    -   `risk.py` detects claims containing potentially sensitive
-        factual details, including numbers, named entities, quantifiers,
-        and absolute statements.
-
-5.  **LLM provider routing (`llm.py`)**\
-    The unified provider wrapper manages model calls, failover,
-    rate-limit cooldowns, and Gemini fallback. The configured Groq model
-    failover order shown in the architecture is:
-
-    1.  `openai/gpt-oss-120b`
-    2.  `openai/gpt-oss-20b`
-    3.  `qwen/qwen3.8-27b`
-
-    Gemini is used as a fallback when the Groq models are exhausted. API
-    keys are loaded from the `.env` file.
-
-6.  **Result aggregation and display (`app.py`)**\
-    The application collects a result for each claim and displays the
-    final verdict, confidence, retrieved evidence passage, decision
-    method, explanation, and retrieval score. The overall results view
-    includes total claims, supported/unsupported/contradicted counts,
-    hallucination rate, LLM-escalated count, and expandable claim cards.
-
-### Verification modes
-
-  -----------------------------------------------------------------------
-  Mode                                Decision strategy
-  ----------------------------------- -----------------------------------
-  `nli`                               Uses the NLI verifier. Uncertain
-                                      NLI outcomes are treated
-                                      conservatively as unsupported.
-
-  `llm`                               Sends every claim through the
-                                      evidence-only LLM judge.
-
-  `hybrid`                            Runs NLI first and invokes the LLM
-                                      judge when the NLI result is
-                                      uncertain.
-                                      
-  `hybrid-safe`                       Accepts an NLI-supported result only 
-                                      when its confidence is at least `0.90`; 
-                                      otherwise, it escalates to the LLM judge. 
-                                      Risk detection is also applied.
-
-  -----------------------------------------------------------------------
-
-### Output labels
-
-  -----------------------------------------------------------------------
-  Label                               Meaning
-  ----------------------------------- -----------------------------------
-  **Supported**                       The available evidence supports the
-                                      claim.
-
-  **Unsupported**                     The available evidence does not
-                                      establish the claim.
-
-  **Contradicted**                    The available evidence conflicts
-                                      with the claim.
-  -----------------------------------------------------------------------
-
-> **Important:** "Unsupported" and "Contradicted" are different
-> outcomes. A claim can lack sufficient evidence without being directly
-> disproved.
-
-## Repository structure
-
-The following structure reflects the repository listing:
-
-``` text
-RAG_Hallucination_Checker/
-│
-├── results/                  # Evaluation outputs and results
-├── test_data/                # Labelled evaluation data
-├── tests/                    # Project tests
-│
-├── app.py                    # Streamlit user interface
-├── claim_extractor.py        # Atomic factual claim extraction
-├── retriever.py              # Embeddings, FAISS indexing and retrieval
-├── verifier.py               # DeBERTa-v3-MNLI verification
-├── llm_judge.py               # Strict evidence-only LLM judge
-├── pipeline.py               # Verification modes and decision orchestration
-├── risk.py                   # Risk detection for sensitive factual claims
-├── llm.py                    # LLM provider wrapper, failover and fallback
-├── evaluate.py               # Offline evaluation and metric calculation
-├── utils.py                  # Shared utility functions for frontend
-├── check_connection.py       # Provider/API connection checks
-│
-├── requirements.txt          # Python dependencies
-├── .env                      # Local API credentials (do not commit)
-└─ .gitignore
-```
-
-## Technology stack
-
-  Component                   Technology
-  --------------------------- -----------------------------------------------------
-  User interface              Streamlit
-  Language                    Python
-  LLM providers               Groq API and Google Gemini API
-  Groq model fallback chain   GPT-OSS 120B, GPT-OSS 20B, Qwen 3.8 27B
-  NLI model                   `MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli`
-  NLI framework               Hugging Face Transformers and PyTorch
-  Text embeddings             Sentence Transformers
-  Vector similarity search    FAISS
-  PDF text extraction         PyPDF
-  Configuration               `.env` environment variables
-  Evaluation                  Precision, Recall, and F1; CSV and Markdown reports
-
-## Getting started
+## Installation and Setup
 
 ### Prerequisites
 
--   Python installed (Python 3.10 or later is a reasonable starting
-    point; use a version compatible with the packages in
-    `requirements.txt`).
--   API credentials for the configured LLM providers.
--   Internet access for API calls and, where needed, downloading model
-    files.
+- Python environment compatible with the dependencies in `requirements.txt`.
+- Groq API key.
+- Google Gemini API key.
+- Internet connectivity for API requests and model downloads.
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
-``` bash
+```bash
 git clone https://github.com/vsairam1305/RAG-Hallucination-Checker.git
+```
+
+Navigate to the project directory:
+
+```bash
 cd RAG-Hallucination-Checker/RAG_Hallucination_Checker
 ```
 
-### 2. Create and activate a virtual environment
+### 2. Create a Virtual Environment
 
-**Windows**
+**Windows:**
 
-``` bash
+```bash
 python -m venv venv
 venv\Scripts\activate
 ```
 
-**Linux / macOS**
+**Linux / macOS:**
 
-``` bash
+```bash
 python3 -m venv venv
 source venv/bin/activate
 ```
 
-### 3. Install dependencies
+### 3. Install Dependencies
 
-``` bash
+```bash
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 4. Configure environment variables
+### 4. Configure API Keys
 
-Create a local `.env` file in the `RAG_Hallucination_Checker` directory
-and add the API keys expected by `llm.py`.
+Create a `.env` file in the project directory.
 
-For example, if the code reads these variable names:
+Add the API credentials using the variable names expected by your `llm.py` implementation.
 
-``` env
+For example:
+
+```env
 GROQ_API_KEY=your_groq_api_key
 GEMINI_API_KEY=your_gemini_api_key
 ```
 
-Check `llm.py` for the exact environment-variable names used by your
-current version. Never publish real API keys. Keep `.env` out of version
-control.
+**API Key Sources:**
 
-### 5. Check provider connectivity
+- Google AI Studio: [https://aistudio.google.com/](https://aistudio.google.com/)
+- Groq Console: [https://console.groq.com/](https://console.groq.com/)
 
-``` bash
+Never expose real API keys in a public repository.
+
+### 5. Check API Connectivity
+
+Run the connection-checking script:
+
+```bash
 python check_connection.py
 ```
 
-### 6. Launch the Streamlit application
+### 6. Launch the Application
 
-``` bash
+Start the Streamlit application:
+
+```bash
 streamlit run app.py
 ```
 
-Open the local URL printed by Streamlit in your browser.
+Open the local URL displayed in the terminal to access the application.
 
-## Using the application
+---
 
-1.  Paste the AI-generated answer you want to check.
-2.  Upload one or more PDF/TXT source files, or paste the reference
-    text.
-3.  Select a verification mode: `nli`, `llm`, `hybrid`, or
-    `hybrid_safe`.
-4.  Set the number of evidence passages to retrieve for each claim. The
-    default is 3.
-5.  Select **Check Answer**.
-6.  Review the overall summary and expand individual claim cards to
-    inspect their verdict, evidence, confidence, decision method,
-    reason, and retrieval score.
+## How to Use
 
-The tool evaluates claims against the supplied reference material. It is
-a verification layer; it does not guarantee that the source documents
-themselves are correct or complete.
+1. Open the Streamlit application.
+2. Paste the AI-generated answer you want to verify.
+3. Upload PDF/TXT reference documents or paste source text.
+4. Select a verification mode:
+   - NLI
+   - LLM
+   - Hybrid
+   - Hybrid-Safe
+5. Configure the Top-K retrieval value (default: 3).
+6. Click **Check Answer**.
+7. Review the overall verification summary.
+8. Expand individual claim cards to inspect the verdict, confidence, retrieved evidence, decision method, reasoning, and retrieval score.
 
-## Offline evaluation
+---
 
-The project includes `evaluate.py`, `test_data/`, `tests/`, and
-`results/` for development and offline evaluation.
+## Project Limitations
 
-The evaluation workflow compares the verification approaches on labelled
-JSON test sets, including:
+- Verification depends on the quality and completeness of the supplied reference documents.
+- Semantic similarity does not necessarily indicate factual support.
+- NLI models may produce incorrect classifications for complex factual relationships.
+- LLM judges can still make incorrect decisions or misinterpret evidence.
+- API rate limits and provider availability can affect verification.
+- Confidence scores should not automatically be interpreted as calibrated probabilities.
+- The framework evaluates claims against supplied evidence; it does not independently establish the truth of the source documents.
 
--   `nli`
--   `llm`
--   `hybrid`
--   `hybrid_safe`
+---
 
-The evaluation process calculates **Precision, Recall, and F1**, saves
-per-claim predictions to CSV, and generates Markdown summaries.
+## Future Enhancements
 
-Run the evaluation with the options supported by the checked-out
-version:
+- Expand evaluation using larger and more diverse benchmark datasets.
+- Improve semantic retrieval and evidence ranking.
+- Introduce confidence calibration and threshold optimization.
+- Add more detailed evidence-level explanations.
+- Improve support for large document collections.
+- Expand automated testing across extraction, retrieval, and verification components.
+- Introduce additional NLI models and verification strategies.
+- Improve evaluation visualizations and comparative reporting.
 
-``` bash
-python evaluate.py --help
-```
+---
 
-Use the test-data format and command-line arguments defined in
-`evaluate.py`; do not assume that arbitrary JSON files will be accepted.
+## Security Considerations
 
-### Interpreting evaluation results
+- Store API keys in environment variables or a secure secrets manager.
+- Never publish API credentials.
+- Do not commit private documents or sensitive test data.
+- Review `.gitignore` before pushing changes.
+- Rotate any API credentials that may have been exposed in a public commit.
+- Avoid sending confidential documents to external LLM providers unless authorized.
 
--   **Precision** measures how often predictions assigned to a class are
-    correct.
--   **Recall** measures how many actual examples of a class are
-    identified.
--   **F1-score** is the harmonic mean of precision and recall.
-
-For a meaningful comparison, use the same labelled test set and
-evaluation configuration across all verification modes. Report the
-dataset size, label distribution, and per-class metrics alongside
-aggregate scores.
-
-## Limitations
-
--   Verification quality depends on the relevance, accuracy, and
-    completeness of the supplied source documents.
--   Semantic similarity does not necessarily mean that a passage
-    supports a claim.
--   NLI and LLM judgments can be uncertain or incorrect.
--   LLM API availability, rate limits, and model responses can affect
-    execution.
--   Confidence scores are model outputs and should not automatically be
-    interpreted as calibrated probabilities.
--   The framework checks claims against supplied evidence; it does not
-    independently establish external truth.
-
-## Future improvements
-
--   Evaluate on larger and more diverse labelled datasets.
--   Add calibration and threshold analysis for confidence-based
-    decisions.
--   Improve retrieval quality for multi-document and long-context
-    inputs.
--   Expand automated tests for extraction, retrieval, verification, and
-    provider failures.
--   Add more detailed per-class and per-mode evaluation visualizations.
--   Improve traceability between each verdict and its supporting source
-    location.
-
-## Security
-
--   Store API credentials only in a local `.env` file or a secure
-    secrets manager.
--   Do not commit API keys, private documents, or sensitive test data.
--   Review `.gitignore` before pushing changes.
--   Avoid uploading confidential source material to third-party LLM
-    providers unless permitted.
+---
 
 ## Author
 
@@ -366,8 +500,14 @@ aggregate scores.
 
 GitHub: [@vsairam1305](https://github.com/vsairam1305)
 
+Repository: [RAG-Hallucination-Checker](https://github.com/vsairam1305/RAG-Hallucination-Checker)
+
+---
+
 ## License
 
-No license information was included in the repository structure
-provided. Add a `LICENSE` file and specify the license here if you
-intend to distribute or reuse the project.
+No license information was provided in the repository listing. Add an appropriate `LICENSE` file if you intend to distribute or permit reuse of this project.
+
+---
+
+\<p align="center">   \<b>RAG Hallucination Checker\</b>\<br>   Making AI-generated answers more evidence-aware and reliable. \</p>
