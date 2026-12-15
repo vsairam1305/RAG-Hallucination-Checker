@@ -132,33 +132,6 @@ The framework provides four modes for evaluating factual claims.
 **Important:** Unsupported and Contradicted are different outcomes. A claim can lack sufficient evidence without being directly disproved.
 
 ---
-## Offline evaluation
-
-The project includes `evaluate.py`, `test_data/`, `tests/`, and
-`results/` for development and offline evaluation.
-
-The evaluation workflow compares the verification approaches on labelled
-JSON test sets, including:
-
--   `nli`
--   `llm`
--   `hybrid`
--   `hybrid_safe`
-
-The evaluation process calculates **Precision, Recall, and F1**, saves
-per-claim predictions to CSV, and generates Markdown summaries.
-
-Run the evaluation with the options supported by the checked-out
-version:
-
-``` bash
-python evaluate.py --help
-```
-
-Use the test-data format and command-line arguments defined in
-`evaluate.py`; do not assume that arbitrary JSON files will be accepted.
-
----
 
 ### Evaluation Metrics
 
