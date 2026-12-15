@@ -125,12 +125,12 @@ flowchart LR
   `hybrid`                            Runs NLI first and invokes the LLM
                                       judge when the NLI result is
                                       uncertain.
+                                      
+  `hybrid-safe`                       Accepts an NLI-supported result only 
+                                      when its confidence is at least `0.90`; 
+                                      otherwise, it escalates to the LLM judge. 
+                                      Risk detection is also applied.
 
-  `hybrid_safe`                       Accepts an NLI-supported result
-                                      only when its confidence is at
-                                      least `0.90`; otherwise, it
-                                      escalates to the LLM judge. Risk
-                                      detection is also applied.
   -----------------------------------------------------------------------
 
 ### Output labels
