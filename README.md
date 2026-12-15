@@ -277,7 +277,7 @@ streamlit run app.py
 
 Open the local URL printed by Streamlit in your browser.
 
-## Using the application
+## How to use the application
 
 1.  Paste the AI-generated answer you want to check.
 2.  Upload one or more PDF/TXT source files, or paste the reference
